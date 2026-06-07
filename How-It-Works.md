@@ -20,8 +20,7 @@ Scan ──► Check ──► Stage ──► Apply
 - Respects `IgnoredLabels` and `RequiredLabels` preference filters.
 - Skips apps installed in home folders by default (`IgnoreAppsInHomeFolder`).
 
-<!-- SCREENSHOT: Sample Discovered plist file contents -->
-
+![Sample Discovered plist file contents](screenshots/finder-discovered-plist.png)
 **Schedule:** Controlled by `ScanIntervalDays` (default: 30 days). Also triggered when label files are updated (`ScanOnLabelUpdate: true`).
 
 ---

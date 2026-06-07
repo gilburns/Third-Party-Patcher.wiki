@@ -19,18 +19,7 @@ Prints a one-line overview of the fleet's patch compliance status.
 ```bash
 /usr/local/bin/tpp/patcherreport summary
 ```
-
-**Sample output:**
-```
-Patcher Summary — 2026-04-19
-  Managed apps:    42
-  Up to date:      38
-  Pending update:   3
-  Never updated:    1
-  Broken labels:    0
-```
-
-<!-- SCREENSHOT: Terminal showing patcherreport summary output -->
+![Terminal output - summary](screenshots/terminal-patcherreporter-summary.png)
 
 ---
 
@@ -59,16 +48,9 @@ Lists apps successfully patched within the last N days (default: 7).
 
 ```bash
 /usr/local/bin/tpp/patcherreport recent
-/usr/local/bin/tpp/patcherreport recent --days 30
+/usr/local/bin/tpp/patcherreport recent --days 5
 ```
-
-**Sample output:**
-```
-Recently Patched (last 7 days)
-──────────────────────────────────────────────────
-  microsoftword      16.83 → 16.84   applied 2026-04-17
-  firefox            125.0 → 125.0.1  applied 2026-04-15
-```
+![Terminal output - recent](screenshots/terminal-patcherreporter-recent.png)
 
 ---
 
@@ -76,16 +58,11 @@ Recently Patched (last 7 days)
 
 Lists labels that failed to resolve or consistently failed to download.
 
+![Terminal output - recent](screenshots/terminal-patcherreporter-broken.png)
 ```bash
 /usr/local/bin/tpp/patcherreport broken
 ```
 
-**Sample output:**
-```
-Broken Labels (1)
-──────────────────────────────────────────────────
-  myinternalapp    failed to resolve label (last checked: 2026-04-18)
-```
 
 Labels appear here when:
 - The label file could not be evaluated.
@@ -118,29 +95,9 @@ Never Updated (1)
 Prints the full chronological event history for a single label: every discovery, update-found, stage, apply, deferral prompt outcome, and blocking-process interaction.
 
 ```bash
-/usr/local/bin/tpp/patcherreport label googlechrome
+/usr/local/bin/tpp/patcherreport label claudedesktop
 ```
-
-**Sample output:**
-```
-════════════════════════════════════════════════════════════════════════════════
- History: googlechrome
- First discovered: 2026-03-01  v124.0.6367.60
- Total events: 7
-════════════════════════════════════════════════════════════════════════════════
- Date              Event                    Details
-────────────────────────────────────────────────────────────────────────────────
- 2026-03-01 08:14  discovered               installed v124.0.6367.60
- 2026-04-02 08:10  updateFound              124.0.6367.60 → 125.0.6422.78
- 2026-04-02 08:11  staged                   v125.0.6422.78  89.3 MB
- 2026-04-15 09:00  userDeferred             deferred 1 hr
- 2026-04-15 10:05  timedOutDeferred         auto-deferred 30 min (timer expired)
- 2026-04-16 08:30  deadlineForced           proceeded — hard deadline reached
- 2026-04-16 08:31  applied                  124.0.6367.60 → 125.0.6422.78
-════════════════════════════════════════════════════════════════════════════════
-```
-
-<!-- SCREENSHOT: Terminal showing label output for a label with deferral history -->
+![Terminal output - label](screenshots/terminal-patcherreporter-label.png)
 
 ---
 
@@ -158,31 +115,7 @@ This report is intended for administrators who need a verifiable record of what 
 /usr/local/bin/tpp/patcherreport deferrals --days 14
 ```
 
-**Sample output:**
-```
-════════════════════════════════════════════════════════════════════════════════
- Dialog Interactions Report  —  2026-04-19 14:30
-════════════════════════════════════════════════════════════════════════════════
- 3 label(s)  ·  4 deferral(s)  ·  1 deadline(s) forced
-
- zoom  (1 deferral · deadline forced)
- ───────────────────────────────────────────────────────────────────────────────
-  2026-04-18 09:00  userDeferred             deferred 1 hr
-  2026-04-19 08:00  deadlineForced           proceeded — hard deadline reached
-
- googlechrome  (2 deferrals)
- ───────────────────────────────────────────────────────────────────────────────
-  2026-04-15 09:00  userDeferred             deferred 2 hrs
-  2026-04-15 11:05  timedOutDeferred         auto-deferred 30 min (timer expired)
-  2026-04-16 08:30  userContinued            user clicked Continue
-
- firefox
- ───────────────────────────────────────────────────────────────────────────────
-  2026-04-17 11:30  blockingProcessSkipped   user clicked Skip Update — firefox
-  2026-04-17 14:00  blockingProcessQuit      user clicked Quit App — firefox
-
-════════════════════════════════════════════════════════════════════════════════
-```
+![Terminal output - deferrals](screenshots/terminal-patcherreporter-deferrals.png)
 
 **Dialog event types recorded:**
 
@@ -197,4 +130,3 @@ This report is intended for administrators who need a verifiable record of what 
 | `blockingProcessTimedOut` | Blocking-process prompt timer expired; process was killed, update proceeded |
 | `blockingProcessQuit` | User clicked Quit App; process was killed, update proceeded |
 
-<!-- SCREENSHOT: Terminal showing deferrals output with mixed deferral and blocking-process events -->

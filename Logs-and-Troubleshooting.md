@@ -42,8 +42,6 @@ tail -f /Library/Logs/Patcher/patcherscheduler.log
 cat /Library/Logs/Patcher/scheduler_stderr.log
 ```
 
-<!-- SCREENSHOT: Terminal showing live tail of patcher.log during a scan -->
-
 ---
 
 ## Common Issues
