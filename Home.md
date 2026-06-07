@@ -14,11 +14,14 @@
 | [Command-Line Reference](Command-Line-Reference) | All subcommands for `patcher`, `patcherscheduler`, and `patcherreport` |
 | [Preference Keys](Preference-Keys) | Full reference for every MDM/plist key |
 | [Installomator Integration](Installomator-Integration) | How labels are downloaded, stored, and used |
+| [Installomator Metadata](Installomator-Metadata) | Icons and app metadata used by Available Software and PatcherMenu |
 | [Managed Labels](Managed-Labels) | Supplying custom or override label files |
 | [Deferral and Deadlines](Deferral-and-Deadlines) | How users defer, and when that ability is removed |
 | [Patching Walkthrough: Deadline-Based](Patching-Walkthrough-Deadline) | Day-by-day example timeline for deadline-based mode |
 | [Patching Walkthrough: Monthly Cadence](Patching-Walkthrough-Monthly) | Day-by-day example timeline for monthly cadence mode |
 | [User Prompts](User-Prompts) | swiftDialog integration and prompt behavior |
+| [PatcherMenu](PatcherMenu) | Menu bar app: icon states, sections, and configuration |
+| [Available Software](Available-Software) | Self-service catalog and managed software viewer |
 | [Reporting](Reporting) | `patcherreport` subcommands and output |
 | [Logs and Troubleshooting](Logs-and-Troubleshooting) | Where logs live and common issues |
 | [Contributing](Contributing) | Opening issues and pull requests |
@@ -34,5 +37,5 @@
 | Log directory | `/Library/Logs/Patcher/` |
 | Preference domain | `com.gilburns.patcher` |
 | LaunchDaemon label | `com.gilburns.patcher.scheduler` |
-| Minimum macOS | macOS 13 Ventura |
+| Minimum macOS | macOS 14 Sonoma |
 | License | MIT |
