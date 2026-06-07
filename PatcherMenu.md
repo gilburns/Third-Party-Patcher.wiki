@@ -95,6 +95,8 @@ This section only appears when updates have been detected but not yet downloaded
 
 ![Pending Downloads section](screenshots/patchermenu-pending-downloads.png)
 
+![Pending Downloads section](screenshots/patchermenu-pending-downloads-download.png)
+
 ---
 
 ### Deadline Details
