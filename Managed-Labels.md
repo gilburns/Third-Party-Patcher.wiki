@@ -1,4 +1,4 @@
-# Managed Labels
+ # Managed Labels
 
 Managed Labels allow you to supply your own Installomator-compatible label files, either to override existing Installomator labels or to add support for applications not in the public Installomator repository.
 
