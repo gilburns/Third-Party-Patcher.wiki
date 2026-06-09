@@ -81,12 +81,7 @@ Lists apps that have been discovered and found to need an update, but have never
 /usr/local/bin/tpp/patcherreport never-updated
 ```
 
-**Sample output:**
-```
-Never Updated (1)
-──────────────────────────────────────────────────
-  adobecreativeclouddesktop   discovered 2026-03-01, pending 49 days
-```
+![Terminal output - never-updated](screenshots/terminal-patcherreporter-never-updated.png)
 
 ---
 

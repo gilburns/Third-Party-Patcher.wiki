@@ -46,7 +46,7 @@ Any SF Symbol name (e.g. `shield.fill`, `gear`) can be used. An orange dot badge
 
 ## The Popover Window
 
-Clicking the menu bar icon opens a 300 pt-wide popover. It is divided into several sections.
+Clicking the menu bar icon opens a popover. It is divided into several sections.
 
 ![Full PatcherMenu popover — overview](screenshots/patchermenu-overview.png)
 
@@ -69,7 +69,7 @@ The **Run Now** button opens a dropdown menu with actions that can be triggered 
 | Check for Updates | `ShowMenuCheckAction` (default: `true`) | Runs the `check` phase. Always enabled. |
 | Full Discovery Scan | `ShowMenuScanAction` (default: `true`) | Runs the `scan` phase. Produces a progress window. Always enabled. |
 
-Triggered phases run via the scheduler's XPC service (`com.gilburns.patcher.xpc`). The popover refreshes its state 3 seconds after a phase is triggered.
+Triggered phases run via the scheduler's XPC service. The popover refreshes its state 3 seconds after a phase is triggered.
 
 An **Available Software** button appears alongside the Run Now button when the `OptionalLabels` preference is non-empty. Clicking it opens the Available Software app (or brings it to the front if already running).
 
