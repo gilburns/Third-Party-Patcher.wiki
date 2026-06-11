@@ -50,6 +50,7 @@ The preference keys supported by Third Party Patcher are largely compatible with
 |-----|------|---------|-------------|
 | `IgnoreAppsInHomeFolder` | Boolean | `false` | When `true`, apps found only in `/Users/*` are never updated and are effectively ignored by the patcher. When `false`, apps in home folders are updated in place. |
 | `ConvertAppsInHomeFolder` | Boolean | `false` | When `true`, apps discovered in `/Users/*` are relocated to `/Applications` before patching. The original copy is removed. Ignored when `IgnoreAppsInHomeFolder` is `true`. Self-service installs from Available Software always behave as if this is `true`. |
+| `IgnoreAppsOnExternalVolumes` | Boolean | `false` | When `true`, apps found only on external volumes (`/Volumes/*`) are excluded from discovery and never updated. Useful in environments where external drives are transient and should not be managed. |
 
 ---
 

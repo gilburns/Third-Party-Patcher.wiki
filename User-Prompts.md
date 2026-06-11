@@ -9,7 +9,7 @@ Third Party Patcher uses [swiftDialog](https://github.com/swiftDialog/swiftDialo
 swiftDialog must be installed at `/usr/local/bin/dialog`. Use `patcher ensure` to install or update it:
 
 ```bash
-sudo /usr/local/bin/tpp/patcher ensure swiftdialog
+sudo /usr/local/bin/tpp/patcher ensure dialog
 ```
 
 If swiftDialog is not installed and `SwiftDialogEnabled` is `true`, the apply phase falls back to silent behavior: blocking processes are handled per `BlockingProcessAction` without any user interaction.
@@ -111,6 +111,7 @@ Once the user clicks Continue (or the countdown auto-proceeds), the full-size pr
 
 ![Apply progress dialog — in progress](screenshots/prompts-progress-installing.png)
 
+![Apply progress dialog — active](screenshots/prompts-apply-progress.gif)
 ### What it shows
 
 - **Title**: `AppTitle`.

@@ -31,15 +31,7 @@ Lists apps with staged updates waiting to be applied.
 /usr/local/bin/tpp/patcherreport pending
 ```
 
-**Sample output:**
-```
-Pending Updates (3)
-──────────────────────────────────────────────────
-  googlechrome       1.24.0 → 1.25.1   pending 3 days
-  slack              4.38.0 → 4.39.2   pending 1 day
-  zoom               6.2.0  → 6.3.0    pending 8 days  ⚠ focus deadline passed
-```
-
+![Terminal output - pending](screenshots/terminal-patcherreporter-pending.png)
 ---
 
 ### `recent`
