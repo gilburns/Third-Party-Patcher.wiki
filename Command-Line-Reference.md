@@ -185,6 +185,30 @@ Removes the label from the broken-scan, broken-stage, failed-stage, failed-apply
 
 ---
 
+#### `resetLabel`
+
+Fully resets a single label: removes its staged cache and moves it from Discovered back to Scanned.
+
+```bash
+sudo /usr/local/bin/tpp/patcher resetLabel <label>
+```
+
+Performs three operations in sequence:
+
+1. **Removes `Cache/<label>/`** — deletes the staged installer, `metadata.json`, and `history.json` for the label.
+2. **Demotes the discovered plist** — reads `Discovered/<label>.plist`, strips the install-specific keys (`installedVersion`, `updateStatus`, `foundInstalls`), and writes the result to `Scanned/<label>.plist`.
+3. **Removes `Discovered/<label>.plist`** — the label is no longer tracked as an installed app.
+
+After the reset, the label is in the same state as a freshly scanned but not-yet-installed app. It will be re-evaluated on the next full scan: if the app is found installed at a standard path, it will be re-discovered normally; if not found, it stays in Scanned.
+
+> **Use case:** An app was discovered on a removable external drive that will never be reconnected. The staged update and install-path records need to be cleared so the label stops appearing as pending and is no longer tied to the missing volume.
+
+| Argument | Description |
+|----------|-------------|
+| `<label>` | Label to reset. Required. |
+
+---
+
 #### `repairPermissions`
 
 Resets ownership and permissions on all patcher data folders.
