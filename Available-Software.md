@@ -13,7 +13,9 @@ Available Software can be launched from:
 
 The window opens to a NavigationSplitView: a fixed-width sidebar (220 pt) on the left and a scrollable detail area on the right. The default window size is 720×560 pt (minimum 740×680 pt).
 
-An optional **?** help button in the toolbar opens the [Support Info panel](#support-info-panel) when `ShowHelpButton` is `true`.
+A **▶ Run Now** menu button in the toolbar lets anyone trigger patcher phases directly from the window. An optional **?** help button to its right opens the [Support Info panel](#support-info-panel) when `ShowHelpButton` is `true`.
+
+See [Toolbar](#toolbar) for details on both buttons.
 
 ![Available Software — overview](screenshots/available-software-overview.png)
 
@@ -268,9 +270,35 @@ The **About** panel shows identity, statistics, and system information at a glan
 
 ---
 
-## Support Info Panel
+## Toolbar
 
-The **?** button in the toolbar opens the same support info popover used by PatcherMenu. It shows the IT team name, email (clickable mailto), and optional phone number and website link. Hidden when `ShowHelpButton` is `false`.
+Available Software has two optional toolbar buttons in the upper-right corner of the window.
+
+![Toolbar and buttons](screenshots/available-software-toolbar.png)
+### Run Now menu
+
+![Toolbar and buttons|74](screenshots/available-software-toolbar-actions.png)
+The **play.circle** icon opens a drop-down menu for triggering patcher phases on demand — the same actions available in PatcherMenu's Run Now button. It is always visible.
+
+| Menu item | Phase triggered | When disabled |
+|-----------|----------------|--------------|
+| Apply pending updates | `apply` | No staged updates are waiting |
+| Download new Updates | `stage` | No detected-but-unstaged updates exist |
+| Check for Updates | `check` | Never disabled |
+| Full Discovery Scan | `scan` | Never disabled |
+
+**Apply pending updates** always appears. The three additional items are individually controlled by preference keys:
+
+| Item | Preference key | Default |
+|------|---------------|---------|
+| Download new Updates | `ShowMenuDownloadAction` | `false` |
+| Check for Updates | `ShowMenuCheckAction` | `false` |
+| Full Discovery Scan | `ShowMenuScanAction` | `false` |
+
+### Support Info Panel
+
+![Toolbar and buttons|74](screenshots/available-software-toolbar-help.png)
+The **?** button opens the same support info popover used by PatcherMenu. It shows the IT team name, email (clickable mailto), and optional phone number and website link. Hidden when `ShowHelpButton` is `false`.
 
 ---
 
@@ -299,7 +327,10 @@ The following preferences affect Available Software. See [Preference Keys](Prefe
 | `OverlayIcon` | (empty) | Path to a custom overlay icon (auto-detected if empty) |
 | `CustomAppIconPath` | (empty) | Path to a PNG/ICNS used as the app's Dock and Finder icon |
 | `AddToDockOnSelfServiceInstall` | `true` | Add newly installed apps to the user's Dock |
-| `ShowHelpButton` | `true` | Show the **?** support info button |
+| `ShowHelpButton` | `true` | Show the **?** support info button in the toolbar |
+| `ShowMenuDownloadAction` | `false` | Show **Download new Updates** in the Run Now toolbar menu |
+| `ShowMenuCheckAction` | `false` | Show **Check for Updates** in the Run Now toolbar menu |
+| `ShowMenuScanAction` | `false` | Show **Full Discovery Scan** in the Run Now toolbar menu |
 | `SupportTeamName` | `IT Support Team` | Support panel team name |
 | `SupportTeamEmail` | `support@company.com` | Support panel email |
 | `SupportTeamPhone` | `None` | Support panel phone number |
