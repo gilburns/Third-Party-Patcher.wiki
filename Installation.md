@@ -87,6 +87,7 @@ sudo rm /Library/LaunchDaemons/com.gilburns.patcher.scheduler.plist
 
 # Remove the binaries
 sudo rm -rf /usr/local/bin/tpp
+sudo rm -rf "/Applications/Available Software.app"
 
 # Remove data (optional — removes history)
 sudo rm -rf "/Library/Application Support/Patcher"
