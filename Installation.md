@@ -57,7 +57,7 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 `patcher ensure` checks whether swiftDialog is present and installs or updates it via Installomator if needed:
 
 ```
-sudo /usr/local/bin/tpp/patcher ensure
+sudo /usr/local/bin/tpp/patcher ensure dialog
 ```
 
 This is safe to include in a postinstall script or as a separate MDM policy. 
