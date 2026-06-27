@@ -27,9 +27,18 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 
 ## Deploying via MDM
 
-1. Upload `patcher-<version>.pkg` to your MDM as a managed package.
-2. Scope it to the machines you want to patch.
-3. Deploy your configuration profile **before or alongside** the package (see [Preference Keys](Preference-Keys)).
+**Deploy the Patcher PPPC:**
+1. Upload the provided `Available Software_PPPC.mobileconfig` to your MDM or if using Intune, upload the `Available_Software_Settings_Catalog_PPPC.json`.
+2. Scope it to the machines you intend to install Patcher.
+3. Deploy your PPPC configuration profile **before** the package.
+
+**Deploy the Patcher configuration:**
+1. Create and Deploy your Patcher configuration profile **before** the package (see [Preference Keys](Preference-Keys)). (Optional. Without this, it should operate with all the built in default settings.)
+
+**Deploy the Package:**
+3. Upload `Third_Party_Patcher-<version>.pkg` to your MDM as a managed package.
+4. Scope it to the machines you want to patch.
+5. Deploy your configuration profiles **before** the package (see [Preference Keys](Preference-Keys)).
 
 > The daemon starts automatically at install and runs every 10 minutes. Nothing else is required for basic operation.
 
@@ -37,11 +46,11 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 
 ## Prerequisites
 
-| Requirement | Notes |
-|-------------|-------|
-| macOS 13 Ventura or later | |
-| [swiftDialog](https://github.com/swiftDialog/swiftDialog) | Required for user-facing prompts. Use `patcher ensure` in your workflow or deploy it separately. |
-| Network access to GitHub | For Installomator label updates and app downloads. Required unless you supply only [Managed Labels](Managed-Labels). |
+| Requirement                                               | Notes                                                                                                                |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| macOS 14 Sonoma or later                                  |                                                                                                                      |
+| [swiftDialog](https://github.com/swiftDialog/swiftDialog) | Required for user-facing prompts. Use `patcher ensure` in your workflow or deploy it separately.                     |
+| Network access to GitHub                                  | For Installomator label updates and app downloads. Required unless you supply only [Managed Labels](Managed-Labels). |
 
 ### Installing swiftDialog Automatically
 
@@ -51,7 +60,7 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 sudo /usr/local/bin/tpp/patcher ensure
 ```
 
-This is safe to include in a postinstall script or as a separate MDM policy.
+This is safe to include in a postinstall script or as a separate MDM policy. 
 
 ---
 

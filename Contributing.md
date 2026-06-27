@@ -43,7 +43,7 @@ Open a GitHub Issue with the `enhancement` label. Describe:
 ### Prerequisites
 
 - Xcode 15 or later.
-- macOS 13 Ventura or later (for building and testing).
+- macOS 14 Sonoma or later (for building and testing).
 - Familiarity with Swift and the ArgumentParser framework.
 
 ### Development Setup
