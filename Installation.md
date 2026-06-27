@@ -62,6 +62,8 @@ sudo /usr/local/bin/tpp/patcher ensure dialog
 
 This is safe to include in a postinstall script or as a separate MDM policy. 
 
+You can also simply include `dialog` in your `RequiredLabels` preference key.
+
 ---
 
 ## Directory Layout After First Run
