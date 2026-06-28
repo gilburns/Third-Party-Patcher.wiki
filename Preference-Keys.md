@@ -203,17 +203,17 @@ These values appear in the help popover in PatcherMenu and Available Software to
 
 These keys control the optional menu bar status item installed for the current console user.
 
-| Key | Type | Default | Description |
-|-----|------|---------|-------------|
-| `ShowMenuBarApp` | Boolean | `false` | When `true`, the scheduler installs and loads the PatcherMenu LaunchAgent for the current console user. When `false`, the LaunchAgent is unloaded and the plist removed. Managed automatically at each scheduler run. |
-| `MenuBarIcon` | String | `""` | Icon displayed in the menu bar status item. Accepts an SF Symbol name (e.g. `"gear"`) or an absolute path to a template-mode PNG. A template PNG adapts automatically to light/dark menu bar appearance. Empty = built-in default. |
-| `ShowHelpButton` | Boolean | `true` | When `true`, a Help (?) button is shown in the menu bar popover header. Tapping it displays the support contact information. |
-| `ShowActivitySection` | Boolean | `true` | When `true`, the Last Activity section (scan / check / stage / apply dates) is shown in the menu bar popover. |
-| `ShowQuitButton` | Boolean | `true` | When `true`, a Quit button is shown in the menu bar popover footer. |
-| `ShowMenuDownloadAction` | Boolean | `true` | When `true`, the "Download New Updates" option appears in the Run Now menu. |
-| `ShowMenuCheckAction` | Boolean | `true` | When `true`, the "Check for Updates" option appears in the Run Now menu. |
-| `ShowMenuScanAction` | Boolean | `true` | When `true`, the "Full Discovery Scan" option appears in the Run Now menu. |
-| `ShowScanCheckProgressDialog` | Boolean | `true` | When `true`, scan and check operations triggered from PatcherMenu display a swiftDialog progress window. |
+| Key                           | Type    | Default | Description                                                                                                                                                                                                                        |
+| ----------------------------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ShowMenuBarApp`              | Boolean | `false` | When `true`, the scheduler installs and loads the PatcherMenu LaunchAgent for the current console user. When `false`, the LaunchAgent is unloaded and the plist removed. Managed automatically at each scheduler run.              |
+| `MenuBarIcon`                 | String  | `""`    | Icon displayed in the menu bar status item. Accepts an SF Symbol name (e.g. `"gear"`) or an absolute path to a template-mode PNG. A template PNG adapts automatically to light/dark menu bar appearance. Empty = built-in default. |
+| `ShowHelpButton`              | Boolean | `true`  | When `true`, a Help (?) button is shown in the menu bar popover header. Tapping it displays the support contact information.                                                                                                       |
+| `ShowActivitySection`         | Boolean | `true`  | When `true`, the Last Activity section (scan / check / stage / apply dates) is shown in the menu bar popover.                                                                                                                      |
+| `ShowQuitButton`              | Boolean | `false` | When `true`, a Quit button is shown in the menu bar popover footer.                                                                                                                                                                |
+| `ShowMenuDownloadAction`      | Boolean | `true`  | When `true`, the "Download New Updates" option appears in the Run Now menu.                                                                                                                                                        |
+| `ShowMenuCheckAction`         | Boolean | `true`  | When `true`, the "Check for Updates" option appears in the Run Now menu.                                                                                                                                                           |
+| `ShowMenuScanAction`          | Boolean | `true`  | When `true`, the "Full Discovery Scan" option appears in the Run Now menu.                                                                                                                                                         |
+| `ShowScanCheckProgressDialog` | Boolean | `true`  | When `true`, scan and check operations triggered from PatcherMenu display a swiftDialog progress window.                                                                                                                           |
 
 ---
 

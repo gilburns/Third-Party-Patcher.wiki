@@ -135,7 +135,7 @@ While a phase is actively running, the date is replaced by a **"Running"** label
 
 ### Footer
 
-The footer contains a **Refresh** button that immediately re-reads all data files and updates the display. An optional **Quit** button is shown when `ShowQuitButton` is `true` (default) and `ShowMenuBarApp` is `true` — this lets users dismiss PatcherMenu without needing to kill the process from Activity Monitor.
+The footer contains a **Refresh** button that immediately re-reads all data files and updates the display. An optional **Quit** button is shown when `ShowQuitButton` is `true` and `ShowMenuBarApp` is `true` — this lets users dismiss PatcherMenu without needing to kill the process from Activity Monitor.
 
 ---
 
@@ -171,18 +171,18 @@ The "Refreshed X ago" caption in the header shows how long since the last full d
 
 The following preferences control PatcherMenu appearance and behavior. See [Preference Keys](Preference-Keys) for the full reference.
 
-| Key | Default | Purpose |
-|-----|---------|---------|
-| `ShowMenuBarApp` | `false` | Enable/disable PatcherMenu entirely |
-| `MenuBarIcon` | (empty) | Custom icon — path to PNG or SF Symbol name |
-| `AppTitle` | `Third Party Patcher` | Title shown in the popover header |
-| `ShowHelpButton` | `true` | Show the **?** support info button |
-| `ShowActivitySection` | `true` | Show the Last Activity section |
-| `ShowQuitButton` | `true` | Show the Quit button in the footer |
-| `ShowMenuDownloadAction` | `true` | Include Download in the Run Now menu |
-| `ShowMenuCheckAction` | `true` | Include Check for Updates in the Run Now menu |
-| `ShowMenuScanAction` | `true` | Include Full Discovery Scan in the Run Now menu |
-| `SupportTeamName` | `IT Support Team` | Team name in the support info panel |
-| `SupportTeamEmail` | `support@company.com` | Email in the support info panel |
-| `SupportTeamPhone` | `None` | Phone number in the support info panel |
-| `SupportTeamWebsite` | `None` | Website URL in the support info panel |
+| Key                      | Default               | Purpose                                         |
+| ------------------------ | --------------------- | ----------------------------------------------- |
+| `ShowMenuBarApp`         | `false`               | Enable/disable PatcherMenu entirely             |
+| `MenuBarIcon`            | (empty)               | Custom icon — path to PNG or SF Symbol name     |
+| `AppTitle`               | `Third Party Patcher` | Title shown in the popover header               |
+| `ShowHelpButton`         | `true`                | Show the **?** support info button              |
+| `ShowActivitySection`    | `true`                | Show the Last Activity section                  |
+| `ShowQuitButton`         | `false`               | Show the Quit button in the footer              |
+| `ShowMenuDownloadAction` | `true`                | Include Download in the Run Now menu            |
+| `ShowMenuCheckAction`    | `true`                | Include Check for Updates in the Run Now menu   |
+| `ShowMenuScanAction`     | `true`                | Include Full Discovery Scan in the Run Now menu |
+| `SupportTeamName`        | `IT Support Team`     | Team name in the support info panel             |
+| `SupportTeamEmail`       | `support@company.com` | Email in the support info panel                 |
+| `SupportTeamPhone`       | `None`                | Phone number in the support info panel          |
+| `SupportTeamWebsite`     | `None`                | Website URL in the support info panel           |
