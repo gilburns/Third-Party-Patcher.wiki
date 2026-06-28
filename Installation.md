@@ -36,9 +36,9 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 1. Create and Deploy your Patcher configuration profile **before** the package (see [Preference Keys](Preference-Keys)). (Optional. Without this, it should operate with all the built in default settings.)
 
 **Deploy the Package:**
-3. Upload `Third_Party_Patcher-<version>.pkg` to your MDM as a managed package.
-4. Scope it to the machines you want to patch.
-5. Deploy your configuration profiles **before** the package (see [Preference Keys](Preference-Keys)).
+1. Upload `Third_Party_Patcher-<version>.pkg` to your MDM as a managed package.  
+2. Scope it to the machines you want to patch.  
+3. Deploy your configuration profiles **before** the package (see [Preference Keys](Preference-Keys)).  
 
 > The daemon starts automatically at install and runs every 10 minutes. Nothing else is required for basic operation.
 
