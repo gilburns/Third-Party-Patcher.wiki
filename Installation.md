@@ -1,6 +1,6 @@
 # Installation
 
-Third Party Patcher is distributed as a signed and notarized `.pkg` installer.
+Third Party Patcher is [distributed](https://github.com/gilburns/Third-Party-Patcher/releases) as a signed and notarized `.pkg` installer.
 
 ---
 
