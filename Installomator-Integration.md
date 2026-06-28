@@ -2,7 +2,7 @@
 
 Third Party Patcher uses [Installomator](https://github.com/Installomator/Installomator) label files to identify, download, and install third-party applications. Each label is a zsh fragment that defines variables like `name`, `type`, `downloadURL`, `expectedTeamID`, and `appNewVersion` for one specific application.
 
-Patcher does **not** use the Installomator script itself as a black box — it reads the label files directly to discover apps and check versions, then invokes [patcher](Command-Line-Reference) binary for the actual installation step.
+Third Party Patcher does **not** use the Installomator script itself as a black box — it reads the label files directly to discover apps and check versions, then invokes the [patcher](Command-Line-Reference) binary for the actual installation step.
 
 ---
 
