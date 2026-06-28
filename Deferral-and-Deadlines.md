@@ -16,7 +16,7 @@ When a blocking process dialog appears, the user can choose to defer. The deferr
 
 Each time the user defers, a deferral count is incremented and an expiry timestamp is recorded. Patcher will not re-prompt until the expiry time has passed.
 
-<!-- SCREENSHOT: swiftDialog deferral prompt with menu options -->
+![deadline swiftdialog deferral time](screenshots/deadline-deferral-menu.png)
 
 ---
 
@@ -98,7 +98,7 @@ Day 6–14: User can still manually defer
 Day 14+: Hard deadline → no more deferral, update applied at next cycle
 ```
 
-<!-- SCREENSHOT: swiftDialog prompt showing days remaining until deadline -->
+![deadline swiftdialog no remaining time](screenshots/deadline-no-remaining.png)
 
 ---
 

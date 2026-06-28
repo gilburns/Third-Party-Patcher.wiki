@@ -62,12 +62,12 @@ The header shows the app title (configurable via `AppTitle`) and how recently th
 
 The **Run Now** button opens a dropdown menu with actions that can be triggered immediately via XPC. The available actions depend on preference settings:
 
-| Menu item | Preference | Behavior |
-|-----------|------------|----------|
-| Apply pending updates | Always shown | Runs the `apply` phase immediately. Disabled if no updates are staged. |
-| Download new Updates | `ShowMenuDownloadAction` (default: `true`) | Runs the `stage` phase. Disabled if no updates have been detected. |
-| Check for Updates | `ShowMenuCheckAction` (default: `true`) | Runs the `check` phase. Always enabled. |
-| Full Discovery Scan | `ShowMenuScanAction` (default: `true`) | Runs the `scan` phase. Produces a progress window. Always enabled. |
+| Menu item             | Preference                                 | Behavior                                                               |
+| --------------------- | ------------------------------------------ | ---------------------------------------------------------------------- |
+| Apply pending updates | Always shown                               | Runs the `apply` phase immediately. Disabled if no updates are staged. |
+| Download new Updates  | `ShowMenuDownloadAction` (default: `true`) | Runs the `stage` phase. Disabled if no updates have been detected.     |
+| Check for Updates     | `ShowMenuCheckAction` (default: `true`)    | Runs the `check` phase. Always enabled.                                |
+| Full Discovery Scan   | `ShowMenuScanAction` (default: `true`)     | Runs the `scan` phase. Produces a progress window. Always enabled.     |
 
 Triggered phases run via the scheduler's XPC service. The popover refreshes its state 3 seconds after a phase is triggered.
 
