@@ -23,10 +23,10 @@ The icon in the menu bar changes to reflect patch status. The appearance is cont
 
 Two built-in SF Symbols are used:
 
-| State | Icon |
-|-------|------|
-| All up to date | Outline arrow/checkmark symbol |
-| Pending updates staged | Filled arrow/checkmark symbol |
+| State                  | Icon                           |
+| ---------------------- | ------------------------------ |
+| All up to date         | Outline arrow/checkmark symbol |
+| Pending updates staged | Outline arrow/plus symbol      |
 
 ![Default icon states — up to date vs. pending](screenshots/patchermenu-icon-default.png)
 
