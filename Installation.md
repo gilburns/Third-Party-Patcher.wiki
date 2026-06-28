@@ -28,7 +28,7 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 ## Deploying via MDM
 
 **Deploy the Patcher PPPC:**
-1. Upload the provided `[Available Software_PPPC.mobileconfig](https://github.com/gilburns/Third-Party-Patcher/blob/main/PPPC/Available%20Software_PPPC.mobileconfig)` to your MDM or if using Intune, upload the `[Available_Software_Settings_Catalog_PPPC.json](https://github.com/gilburns/Third-Party-Patcher/blob/main/PPPC/Available_Software_Settings_Catalog_PPPC.json)`.
+1. Upload the provided [Available Software_PPPC.mobileconfig](https://github.com/gilburns/Third-Party-Patcher/blob/main/PPPC/Available%20Software_PPPC.mobileconfig) to your MDM or if using Intune, upload the [Available_Software_Settings_Catalog_PPPC.json](https://github.com/gilburns/Third-Party-Patcher/blob/main/PPPC/Available_Software_Settings_Catalog_PPPC.json).
 2. Scope it to the machines you intend to install Patcher.
 3. Deploy your PPPC configuration profile **before** the package.
 
