@@ -54,7 +54,7 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 
 ### Installing swiftDialog Automatically
 
-`patcher ensure` checks whether swiftDialog is present and installs or updates it via Installomator if needed:
+`patcher ensure dialog` checks whether swiftDialog is present and installs or updates it via if needed:
 
 ```
 sudo /usr/local/bin/tpp/patcher ensure dialog
