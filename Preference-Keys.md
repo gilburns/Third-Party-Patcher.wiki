@@ -176,13 +176,13 @@ Deadline counters determine when deferral options are restricted or removed enti
 
 ## Deferral
 
-| Key | Type | Default | Description |
-|-----|------|---------|-------------|
-| `DeferralCountdownSeconds` | Integer | `300` | Seconds of countdown in the deferral prompt before the automatic action fires. |
-| `DeferralAutomaticAction` | String | `"defer"` | Action when the deferral countdown expires with no user input: `"defer"` (postpone to next cycle) or `"kill"` (force-quit blocking app and apply). |
-| `DeferralTimerDefault` | Integer | `240` | Default deferral duration in minutes applied when the user accepts without choosing a custom time (4 hours). |
-| `DeferralTimerMenu` | String | `"5,30,60,120,240,480,1440"` | Comma-separated list of deferral durations in minutes shown in the pop-up menu. |
-| `DeferralTimerFocus` | Integer | `60` | Minutes to defer automatically when Focus/DND is active. Applied silently and does not count toward the deferral limit. |
+| Key                        | Type    | Default                      | Description                                                                                                                                        |
+| -------------------------- | ------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DeferralCountdownSeconds` | Integer | `300`                        | Seconds of countdown in the deferral prompt before the automatic action fires.                                                                     |
+| `DeferralAutomaticAction`  | String  | `"defer"`                    | Action when the deferral countdown expires with no user input: `"defer"` (postpone to next cycle) or `"kill"` (force-quit blocking app and apply). |
+| `DeferralTimerDefault`     | Integer | `240`                        | Default deferral duration in minutes applied when the user accepts without choosing a custom time (4 hours).                                       |
+| `DeferralTimerMenu`        | String  | `"5,30,60,120,240,480,1440"` | Comma-separated list of deferral durations in minutes shown in the pop-up menu.                                                                    |
+| `DeferralTimerFocus`       | Integer | `60`                         | Minutes to defer automatically when Focus/DND is active. Applied silently and does count toward the deferral limit.                                |
 
 ---
 
