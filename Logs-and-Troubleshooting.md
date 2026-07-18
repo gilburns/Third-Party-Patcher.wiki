@@ -6,7 +6,7 @@
 
 All log files are written to `/Library/Logs/Patcher/`.
 
-| FileName                           | Written By   | Contents                                                 |
+|   FileName                         | Written By   | Contents                                                 |
 | ---------------------------------- | ------------ | -------------------------------------------------------- |
 | `Patcher_General_<YYYY-MM-DD>.log` | `patcher`    | Scan, check, stage, apply activity                       |
 | `Patcher_Updates_<YYYY-MM-DD>.log` | `patcher`    | Installomator Label updates                              |
