@@ -11,7 +11,7 @@ PatcherMenu is enabled by setting the `ShowMenuBarApp` preference to `true`. On 
 - When `ShowMenuBarApp` is `true`: the plist is written and bootstrapped for the current console user's UID via `launchctl bootstrap`.
 - When `ShowMenuBarApp` is `false`: the plist is removed and the agent is unloaded via `launchctl bootout`.
 
-The app itself is installed to `/Applications/PatcherMenu.app` as part of the standard Third Party Patcher package. The LaunchAgent is created and managed at runtime — it is not included in the package.
+The app itself is installed to `/usr/local/bin/tpp/PatcherMenu.app` as part of the standard Third Party Patcher package. The LaunchAgent is created and managed at runtime — it is not included in the package.
 
 ---
 

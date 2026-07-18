@@ -6,12 +6,11 @@
 
 All log files are written to `/Library/Logs/Patcher/`.
 
-| File | Written By | Contents |
-|------|-----------|----------|
-| `patcher.log` | `patcher` | Scan, check, stage, apply activity |
-| `patcherscheduler.log` | `patcherscheduler` | Phase scheduling decisions, label version checks |
-| `scheduler_stdout.log` | LaunchDaemon | Unexpected stdout from `patcherscheduler` |
-| `scheduler_stderr.log` | LaunchDaemon | Unexpected stderr / crash output from `patcherscheduler` |
+| File                               | Written By   | Contents                                                 |
+| ---------------------------------- | ------------ | -------------------------------------------------------- |
+| `Patcher_General_<YYYY-MM-DD>.log` | `patcher`    | Scan, check, stage, apply activity                       |
+| `Patcher_Updates_<YYYY-MM-DD>.log` | `patcher`    | Installomator Label updates                              |
+| `scheduler_stderr.log`             | LaunchDaemon | Unexpected stderr / crash output from `patcherscheduler` |
 
 Enable verbose logging for more detail:
 
@@ -33,12 +32,12 @@ Or via MDM:
 
 ```bash
 # Follow patcher activity in real time
-tail -f /Library/Logs/Patcher/patcher.log
+tail -f /Library/Logs/Patcher/Patcher_General_<YYYY-MM-DD>.log
 
-# Follow scheduler decisions
-tail -f /Library/Logs/Patcher/patcherscheduler.log
+# Follow update of Installomator label files
+tail -f /Library/Logs/Patcher/Patcher_Updates_<YYYY-MM-DD>.log
 
-# View recent crash output (Hopefully there are none)
+# View recent LaunchDaemon error output (Hopefully there are none)
 cat /Library/Logs/Patcher/scheduler_stderr.log
 ```
 
