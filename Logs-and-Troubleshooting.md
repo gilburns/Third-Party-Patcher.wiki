@@ -6,10 +6,10 @@
 
 All log files are written to `/Library/Logs/Patcher/`.
 
-| File Name                                                           | Written By   | Contents                                                 |
-| ------------------------------------------------------------------- | ------------ | -------------------------------------------------------- |
-| `Patcher_General_<YYYY-MM-DD>.log`                                  | `patcher`    | Scan, check, stage, apply activity                       |
-| `Patcher_Updates_<YYYY-MM-DD>.log`                                  | `patcher`    | Installomator Label updates                              |
+| FileName                                                                                            | Written By   | Contents                                                 |
+| ------------------------------------------------------------------ | ------------ | -------------------------------------------------------- |                                 
+| `Patcher_General_<YYYY-MM-DD>.log`                                  | `patcher`                                    | Scan, check, stage, apply activity                       |
+| `Patcher_Updates_<YYYY-MM-DD>.log`                                                                  | `patcher`    | Installomator Label updates                              |
 | `scheduler_stderr.log`                                              | LaunchDaemon | Unexpected stderr / crash output from `patcherscheduler` |
 
 Enable verbose logging for more detail:
