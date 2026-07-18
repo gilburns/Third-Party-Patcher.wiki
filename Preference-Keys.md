@@ -107,16 +107,16 @@ The metadata repository provides app descriptions, publisher names, icons, keywo
 
 The scheduler wakes every 10 minutes and runs phases based on the elapsed time since each phase last ran.
 
-| Key | Type | Default | Description |
-|-----|------|---------|-------------|
-| `InitialScanDelayEnabled` | Boolean | `true` | When `true`, a one-time random delay is applied before the first scan after initial deployment. Spreads fleet-wide first-scan load across the `InitialScanDelayMaxSeconds` window. |
-| `InitialScanDelayMaxSeconds` | Integer | `86400` | Maximum jitter for the initial deployment delay in seconds (default: 24 hours). The actual delay is chosen randomly in `[0, max]` on first launch and persisted. |
-| `ScanIntervalDays` | Integer | `30` | Days between full application scans. A full scan re-evaluates all Installomator labels to discover installed apps. |
-| `ScanOnLabelUpdate` | Boolean | `true` | When `true`, a scan is triggered immediately if the Installomator or Managed Labels have been updated since the last scan, regardless of `ScanIntervalDays`. |
-| `LightScanIntervalHours` | Integer | `24` | Hours between light scan runs. A light scan checks uninstalled labels for apps that may have been installed by other means, without re-running label scripts or hitting the network for non-installed labels. |
-| `CheckIntervalHours` | Integer | `12` | Hours between check runs. A check reads installed versions for already-discovered apps to detect whether an update is needed. |
-| `StageIntervalHours` | Integer | `12` | Hours between stage runs. The stage phase downloads pending updates. |
-| `ApplyIntervalHours` | Integer | `4` | Minimum hours between apply runs in deadline-based patching mode. Prevents apply from running every 10-minute cycle once updates are pending. Not used in monthly patching mode — the patch-day window controls timing. |
+| Key                          | Type    | Default | Description                                                                                                                                                                                                             |
+| ---------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `InitialScanDelayEnabled`    | Boolean | `true`  | When `true`, a one-time random delay is applied before the first scan after initial deployment. Spreads fleet-wide first-scan load across the `InitialScanDelayMaxSeconds` window.                                      |
+| `InitialScanDelayMaxSeconds` | Integer | `86400` | Maximum jitter for the initial deployment delay in seconds (default: 24 hours). The actual delay is chosen randomly in `[0, max]` on first launch and persisted.                                                        |
+| `ScanIntervalDays`           | Integer | `30`    | Days between full application scans. A full scan re-evaluates all Installomator labels to discover installed apps.                                                                                                      |
+| `ScanOnLabelUpdate`          | Boolean | `true`  | When `true`, a scan is triggered immediately if the Installomator or Managed Labels have been updated since the last scan, regardless of `ScanIntervalDays`.                                                            |
+| `LightScanIntervalHours`     | Integer | `24`    | Hours between light scan runs. A light scan checks uninstalled labels for apps that may have been installed by other means, without re-running label scripts or hitting the network for non-installed labels.           |
+| `CheckIntervalHours`         | Integer | `12`    | Hours between check runs. A check reads installed versions for already-discovered apps to detect whether an update is needed.                                                                                           |
+| `StageIntervalHours`         | Integer | `12`    | Hours between stage runs. The stage phase downloads pending updates.                                                                                                                                                    |
+| `ApplyIntervalHours`         | Integer | `4`     | Minimum hours between apply runs in deadline-based patching mode. Prevents apply from running every 10-minute cycle once updates are pending. Not used in monthly patching mode — the patch-day window controls timing. |
 
 ---
 

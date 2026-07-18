@@ -42,6 +42,18 @@ On upgrade, the preinstall script unloads the existing daemon first so binaries 
 
 > The daemon starts automatically at install and runs every 10 minutes. Nothing else is required for basic operation.
 
+
+> [!WARNING] Startup Delay
+> The default behavior for Third Party Patcher is a random delay up to 24 hours before it actively starts scans, checks, staging and applying. This is intentional for environments with many devices. This will prevent a situation where all the devices start hammering the network all at once.
+> 
+> If you are installing it on a single device for testing, the recommendation would be to apply this preference to the device to disable this behavior:
+> 
+> ```bash
+> sudo defaults write /Library/Preferences/com.gilburns.patcher InitialScanDelayEnabled -bool false
+> ```
+
+
+
 ---
 
 ## Prerequisites
