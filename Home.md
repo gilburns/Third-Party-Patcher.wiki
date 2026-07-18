@@ -35,6 +35,8 @@
 > ```bash
 > sudo defaults write /Library/Preferences/com.gilburns.patcher InitialScanDelayEnabled -bool false
 > ```
+> See this link for full details:
+> [https://github.com/gilburns/Third-Party-Patcher/wiki/Preference-Keys#phase-schedule](https://github.com/gilburns/Third-Party-Patcher/wiki/Preference-Keys#phase-schedule)
 
 ---
 
