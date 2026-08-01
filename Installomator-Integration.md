@@ -117,3 +117,61 @@ Wildcards (`*`) are supported. Useful for apps managed by other tools (Munki, Mo
 ```
 
 No wildcards. Use this to ensure critical apps are always present and up to date.
+
+---
+
+## Ignoring MDM-Managed Apps
+
+When `IgnoreManagedApps` is `true` (the default), Patcher automatically reads vendor-specific MDM configuration plists at runtime and excludes those apps' labels from patching if their updates are already centrally managed.
+
+This avoids a conflict where both MDM and Patcher attempt to update the same app, and prevents double-download overhead for apps that are already up to date via their own update mechanism.
+
+### Detected vendors
+
+| Vendor | MDM plist | Key inspected | Managed when… |
+|--------|-----------|---------------|---------------|
+| Microsoft 365 / Office | `/Library/Managed Preferences/com.microsoft.autoupdate2.plist` | `HowToCheck` | Key is present and value is **not** `"Manual"` (e.g. `"AutomaticDownload"`) |
+| Microsoft Edge | `/Library/Managed Preferences/com.microsoft.EdgeUpdater.plist` | `updatePolicies → global → UpdateDefault` | Value is `0` (disabled) or `1` (automatic silent) |
+| Google Chrome | `/Library/Managed Preferences/com.google.Keystone.plist` | `updatePolicies → com.google.Chrome → UpdateDefault`, falling back to `global` | Value is `0` or `1` |
+| Google Drive | `/Library/Managed Preferences/com.google.Keystone.plist` | `updatePolicies → com.google.GoogleDrive → UpdateDefault`, falling back to `global` | Value is `0` or `1` |
+
+When a vendor is detected as managed, its full set of related Installomator labels is appended to the ignored list for that run. This is equivalent to adding them manually to `IgnoredLabels` but requires no configuration and adapts automatically if the MDM policy is later removed.
+
+To disable the automatic detection and manage the ignore list yourself, set `IgnoreManagedApps` to `false`.
+
+---
+
+## Ignoring Non-Production Label Variants
+
+Some vendors publish separate Installomator labels for beta/canary/dev release channels alongside their production label — e.g. Microsoft Edge ships `microsoftedge`, `microsoftedgebeta`, and `microsoftedgedev`. When `IgnoreNonProductionLabels` is `true` (the default), Patcher automatically ignores a label if its name ends with one of the suffixes in `NonProductionLabelSuffixes` **and** a label with the same base name (the suffix stripped off) also exists.
+
+```xml
+<key>IgnoreNonProductionLabels</key>
+<true/>
+<key>NonProductionLabelSuffixes</key>
+<string>beta canary dev</string>
+```
+
+With the defaults above, `microsoftedgebeta` and `microsoftedgedev` are ignored because `microsoftedge` is also a known label. A label like `figma` is untouched since it has no matching suffix, and a hypothetical label such as `somethingbeta` is left alone if `something` does not also exist — this guards against a label whose name simply happens to end in one of the suffixes.
+
+This check runs against the full set of available Installomator (and managed) labels, not just apps discovered as installed, so it takes effect on the very first scan.
+
+To disable the automatic detection and manage non-production labels yourself via `IgnoredLabels`, set `IgnoreNonProductionLabels` to `false`.
+
+---
+
+## Preferring pkg or non-pkg Labels
+
+Some apps have two separate Installomator labels for the exact same app, differing only in installer/delivery mechanism — one that installs a `.app` directly and one that installs via a `.pkg` (the pkg-suffixed label). BBEdit is an example: `bbedit` and `bbeditpkg`. Running both would just update the same app twice, so Patcher always ignores one side of the pair automatically.
+
+`PreferPkgLabels` (default `true`) decides which side wins whenever a label and its `pkg`-suffixed counterpart both exist:
+
+```xml
+<key>PreferPkgLabels</key>
+<true/>
+```
+
+- `true` (default) — the pkg-suffixed label (`bbeditpkg`) is kept; the non-pkg label (`bbedit`) is added to the ignored list.
+- `false` — the non-pkg label (`bbedit`) is kept; the pkg-suffixed label (`bbeditpkg`) is ignored instead.
+
+Like non-production filtering, this runs against the full label catalog, and `RequiredLabels` can still override it for a specific label if needed.
