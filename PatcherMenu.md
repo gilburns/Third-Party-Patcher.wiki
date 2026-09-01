@@ -105,12 +105,12 @@ This section appears only when a patch deadline is active (i.e. at least one upd
 
 - **Hard deadline** — the date by which patching must be complete, and how many days remain. Color-coded: gray when more than 7 days out, yellow at 7 days, orange at 3 days, red on deadline day.
 - **Focus ignored after** — (shown when configured) the date after which Focus mode will no longer block the patching prompt.
-- **Deferral count** — total number of times the update prompt has been deferred, including automatic deferrals.
+- **Deferral count** — how many times the update prompt has been deferred. By default this is the combined total, including auto-deferrals. Set `MenuDeferralCountDisplay` to `split` to show user vs. auto-deferrals separately, or `userOnly` to show just the deferrals the user chose.
 - **Next prompt** — an approximate label for when the next patching prompt will appear, based on the active deferral expiry.
 
 ![Deadline Details section — approaching deadline](screenshots/patchermenu-deadline-details.png)
 
-See [Deferral and Deadlines](Deferral-and-Deadlines) for how deadlines are calculated.
+See [Deferral and Deadlines](Deferral-and-Deadlines) for how deadlines are calculated and how each deferral type is counted.
 
 ---
 
@@ -178,6 +178,7 @@ The following preferences control PatcherMenu appearance and behavior. See [Pref
 | `AppTitle`               | `Third Party Patcher` | Title shown in the popover header               |
 | `ShowHelpButton`         | `true`                | Show the **?** support info button              |
 | `ShowActivitySection`    | `true`                | Show the Last Activity section                  |
+| `MenuDeferralCountDisplay` | `combined`          | How the deferral count is shown: `combined`, `split`, or `userOnly` |
 | `ShowQuitButton`         | `false`               | Show the Quit button in the footer              |
 | `ShowMenuDownloadAction` | `true`                | Include Download in the Run Now menu            |
 | `ShowMenuCheckAction`    | `true`                | Include Check for Updates in the Run Now menu   |

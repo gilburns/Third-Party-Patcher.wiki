@@ -54,6 +54,22 @@ If the deferral dialog is displayed but the user doesn't interact with it, a cou
 
 ---
 
+## How Deferrals Are Counted
+
+Every deferral advances the same combined counter that feeds the deadline logic, but Patcher records the source of each one separately in `deferral_state.json`:
+
+| Type | Recorded when | Sets an expiry? |
+|------|---------------|-----------------|
+| **User** | The user actively picked a duration in the deferral prompt. | Yes — the chosen duration. |
+| **Timed-out** | The prompt's countdown expired and `DeferralAutomaticAction` was `defer`. | Yes — `DeferralTimerDefault`. |
+| **Blocking-process** | A label was skipped during apply because its blocking process was still running and the user never saw a prompt. | No — retried on the next apply cycle. |
+
+Focus / DND auto-deferrals are **not** counted (see above).
+
+"Timed-out" and "blocking-process" deferrals are together considered **auto-deferrals**. PatcherMenu's popover shows the combined total by default; set `MenuDeferralCountDisplay` to `split` to show user vs. auto-deferrals separately, or `userOnly` to show just the deferrals the user chose. This is display-only — the deadline logic always uses the combined total.
+
+---
+
 ## Deadlines
 
 Two deadline thresholds control how long a user can defer.

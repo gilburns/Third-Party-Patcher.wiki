@@ -106,14 +106,24 @@ This report is intended for administrators who need a verifiable record of what 
 
 **Dialog event types recorded:**
 
-| Event type | Meaning |
-|---|---|
-| `userContinued` | User clicked Continue on the deferral prompt |
-| `userDeferred` | User explicitly clicked Defer (detail shows duration chosen) |
-| `timedOutDeferred` | Deferral prompt timer expired; update auto-deferred |
-| `deadlineForced` | Hard deadline reached; update proceeded without user choice |
-| `blockingProcessNotified` | App was running; notification shown, update skipped |
-| `blockingProcessSkipped` | User clicked Skip Update on the blocking-process prompt |
-| `blockingProcessTimedOut` | Blocking-process prompt timer expired; process was killed, update proceeded |
-| `blockingProcessQuit` | User clicked Quit App; process was killed, update proceeded |
+| Event type | Counts as deferral | Meaning |
+|---|---|---|
+| `userContinued` | — | User clicked Continue on the deferral prompt |
+| `userDeferred` | user | User explicitly clicked Defer (detail shows duration chosen) |
+| `timedOutDeferred` | timed-out | Deferral prompt timer expired; update auto-deferred |
+| `deadlineForced` | — | Hard deadline reached; update proceeded without user choice |
+| `blockingProcessNotified` | blocking-process | App was running; notification shown, update skipped |
+| `blockingProcessSkipped` | blocking-process | User clicked Skip Update on the blocking-process prompt |
+| `blockingProcessTimedOut` | — | Blocking-process prompt timer expired; process was killed, update proceeded |
+| `blockingProcessQuit` | — | User clicked Quit App; process was killed, update proceeded |
+
+**Deferral categories**
+
+Every deferral is attributed to one of three categories, matching the counters tracked in `deferral_state.json` (see [Deferral and Deadlines](Deferral-and-Deadlines#how-deferrals-are-counted)):
+
+- **user** — the user actively chose a defer duration in the prompt
+- **timed-out** — the prompt countdown expired and the update was auto-deferred
+- **blocking-process** — a label was skipped because its blocking process was still running
+
+The report summary shows the combined deferral total and the per-category breakdown. In `--json` output, each label carries a `deferralsByType` object and the top level carries a `totals` object; in `--csv` output, each event row has a `deferralCategory` column (blank for non-deferral events).
 
