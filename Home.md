@@ -23,6 +23,8 @@
 | [PatcherMenu](PatcherMenu) | Menu bar app: icon states, sections, and configuration |
 | [Available Software](Available-Software) | Self-service catalog and managed software viewer |
 | [Reporting](Reporting) | `patcherreport` subcommands and output |
+| [Jamf Extension Attributes](Jamf-Extension-Attributes) | Ready-to-use EA scripts that feed `patcherreport` data into Jamf Pro inventory |
+| [Intune Custom Attributes](Intune-Custom-Attributes) | The same reporting scripts packaged as Intune macOS Custom Attributes |
 | [Logs and Troubleshooting](Logs-and-Troubleshooting) | Where logs live and common issues |
 | [Contributing](Contributing) | Opening issues and pull requests |
 

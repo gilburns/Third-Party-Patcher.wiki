@@ -127,3 +127,59 @@ Every deferral is attributed to one of three categories, matching the counters t
 
 The report summary shows the combined deferral total and the per-category breakdown. In `--json` output, each label carries a `deferralsByType` object and the top level carries a `totals` object; in `--csv` output, each event row has a `deferralCategory` column (blank for non-deferral events).
 
+---
+
+### Deadline block (`summary` and `pending`)
+
+The `summary` and `pending` reports include a deadline section that mirrors the
+Focus / hard-deadline math the daemon enforces. It is measured from the
+scheduler's `firstPendingDate` (deadline mode) or this month's patch day once it
+has passed (monthly mode); when neither is available it falls back to the oldest
+staged update's timestamp.
+
+In `--json` output these values are nested under a `deadline` object (in both
+`summary --json` and `pending --json`); in `summary --csv` they appear as extra
+`metric,value` rows.
+
+| Key | Meaning |
+|---|---|
+| `patchingMode` | `monthly` or `deadline` |
+| `pendingCount` | Number of staged-but-not-applied updates |
+| `oldestPendingDate` / `oldestPendingDays` | Oldest staged update and its age in days |
+| `deadlineReferenceDate` | Date the deadlines are measured from (absent in monthly mode before patch day) |
+| `daysPendingForDeadline` | Whole days elapsed since `deadlineReferenceDate` |
+| `deadlineDaysFocus` / `deadlineDaysHard` | Configured thresholds (`0` = disabled) |
+| `focusDeadlineDate` / `hardDeadlineDate` | Absolute dates each threshold is reached |
+| `daysUntilFocusDeadline` / `daysUntilHardDeadline` | Whole days from now until each deadline (negative once passed) |
+| `focusDeadlineReached` / `hardDeadlineReached` | Whether each threshold has been reached |
+
+---
+
+### `get`
+
+Prints a single scalar value from a report's JSON payload — no quoting, no
+wrapping — so scripts (for example Jamf Extension Attributes) don't need a JSON
+parser that isn't on a stock macOS install.
+
+```bash
+patcherreport get updateRequired
+patcherreport get labelsPending
+patcherreport get deadline.daysUntilHardDeadline
+patcherreport get lastApply.lastRun
+patcherreport get totals.deferrals --from deferrals --days 30
+```
+
+The `<key>` is a dotted path into the JSON object. `--from` selects the source
+report — `summary` (default), `pending`, `deferrals`, `broken`, or `deadline`
+(the deadline block on its own). `--days N` sets the history window when
+`--from deferrals`.
+
+A key that resolves to an array of scalars is printed one item per line
+(e.g. `patcherreport get scanBroken.labels --from broken`). The command exits
+non-zero with a message on stderr when the key is missing or resolves to an
+object.
+
+See [Jamf Extension Attributes](Jamf-Extension-Attributes) and
+[Intune Custom Attributes](Intune-Custom-Attributes) for ready-made sets of
+inventory scripts built on `get`.
+

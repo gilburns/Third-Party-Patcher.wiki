@@ -345,5 +345,15 @@ See [Reporting](Reporting) for full details on each subcommand's output format.
 | `never-updated` | Apps discovered but never successfully patched. |
 | `label <name>` | Full chronological event history for a single label. |
 | `deferrals [--days N]` | Dialog interaction history: deferrals, blocking-process outcomes, and auto-actions. |
+| `get <key> [--from src] [--days N]` | Print one scalar value from a report's JSON payload (for Jamf Extension Attributes and other scripts). |
+
+The `summary` and `pending` reports also include a **deadline block** (`patchingMode`, `oldestPendingDays`, `focus`/`hardDeadlineDate`, `daysUntilHardDeadline`, `focus`/`hardDeadlineReached`, …) mirroring the daemon's deadline enforcement.
+
+`get` takes a dotted key path (e.g. `deadline.daysUntilHardDeadline`, `lastApply.lastRun`). `--from` selects the source report: `summary` (default), `pending`, `deferrals`, `broken`, or `deadline`. Example:
+
+```
+/usr/local/bin/tpp/patcherreport get labelsPending
+/usr/local/bin/tpp/patcherreport get deadline.daysUntilHardDeadline
+```
 
 See [Reporting](Reporting) for full output examples.
