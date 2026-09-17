@@ -46,6 +46,7 @@
 
 | Item | Value |
 |------|-------|
+| Website | [thirdpartypatcher.org](https://thirdpartypatcher.org) |
 | Binary install path | `/usr/local/bin/tpp/` |
 | Data directory | `/Library/Application Support/Patcher/` |
 | Log directory | `/Library/Logs/Patcher/` |
