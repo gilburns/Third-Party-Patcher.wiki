@@ -171,7 +171,6 @@ Clicking the **?** button opens a help panel in the progress dialog. It shows:
 Setting `ApplyDialogSize` to `"compact"` replaces the full listitem window above with a smaller "mini" progress window — the same size and style as the [scan/check/stage progress windows](#progress-windows-scan-check-stage) — instead of a persistent per-app list.
 
 ![Apply progress dialog — compact](screenshots/prompts-apply-progress-compact.png)
-<!-- Placeholder screenshot — pending capture -->
 
 - **Position**: `DialogScreenProgressPosition` (the same preference used by the scan/check/stage windows).
 - **Status**: instead of a per-app list, the message line updates in place as each app starts, succeeds, fails, or is skipped (e.g. "Installing: AppName…", "✅ Updated: AppName", "❌ Failed: AppName").
