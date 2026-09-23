@@ -107,7 +107,9 @@ When apply is triggered directly from PatcherMenu, patcher receives the `--user-
 
 ## Dialog 2 — Apply Progress Dialog
 
-Once the user clicks Continue (or the countdown auto-proceeds), the full-size progress dialog launches. patcher does not wait for it to be ready — it begins installing and drives the dialog through a command file that swiftDialog watches.
+Once the user clicks Continue (or the countdown auto-proceeds), the progress dialog launches. patcher does not wait for it to be ready — it begins installing and drives the dialog through a command file that swiftDialog watches.
+
+The size/style of this dialog is controlled by the `ApplyDialogSize` preference. This section describes the default `"large"` style; see [Compact Style](#compact-style-applydialogsize-compact) below for `"compact"`.
 
 ![Apply progress dialog — in progress](screenshots/prompts-progress-installing.png)
 
@@ -163,6 +165,23 @@ Clicking the **?** button opens a help panel in the progress dialog. It shows:
 - Version information: Third Party Patcher, Installomator, swiftDialog, macOS.
 
 ![Apply progress dialog — help panel](screenshots/prompts-progress-help.png)
+
+### Compact Style (`ApplyDialogSize: "compact"`)
+
+Setting `ApplyDialogSize` to `"compact"` replaces the full listitem window above with a smaller "mini" progress window — the same size and style as the [scan/check/stage progress windows](#progress-windows-scan-check-stage) — instead of a persistent per-app list.
+
+![Apply progress dialog — compact](screenshots/prompts-apply-progress-compact.png)
+<!-- Placeholder screenshot — pending capture -->
+
+- **Position**: `DialogScreenProgressPosition` (the same preference used by the scan/check/stage windows).
+- **Status**: instead of a per-app list, the message line updates in place as each app starts, succeeds, fails, or is skipped (e.g. "Installing: AppName…", "✅ Updated: AppName", "❌ Failed: AppName").
+- **Progress bar**: advances per app as it completes.
+- **Updating… / Done button**, countdown-based **auto-dismiss**, and the **completion summary** all behave the same as the large style.
+- No info box, no per-app version transitions, and no persistent list — only the current status message is shown at any given time.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `ApplyDialogSize` | `"large"` | `"large"` (full listitem window, default) or `"compact"` (smaller mini window) |
 
 ---
 
@@ -257,7 +276,11 @@ All dialogs share a consistent appearance controlled by these preferences:
 | `OverlayIcon` | (empty) | Path to the overlay image. When empty, auto-detected from known MDM agent paths (Jamf, Intune, Company Portal, Kandji, Workspace ONE, Addigy, FileWave, App Store) |
 | `DialogOnTop` | `true` | Keep dialog windows above all other windows |
 | `DialogScreenPosition` | `"center"` | Position of the deferral and progress dialogs. Options: `center`, `top`, `bottom`, `topleft`, `topright`, `bottomleft`, `bottomright` |
-| `DialogScreenProgressPosition` | `"bottomright"` | Position of the mini scan/check/stage progress windows |
+| `DialogScreenProgressPosition` | `"bottomright"` | Position of the mini scan/check/stage progress windows, and of the apply progress dialog when `ApplyDialogSize` is `"compact"` |
+| `DialogBlurscreen` | `false` | Blur all screen content behind the apply dialog |
+| `DialogHideotherapps` | `false` | Hide all other running apps when the apply dialog launches |
+| `DialogMoveable` | `true` | Allow the user to drag the swiftDialog windows (apply, progress, and prompt dialogs) around the screen |
+| `DialogShowWindowButtons` | `false` | Show the window close/minimize/maximize buttons on the apply dialog |
 
 ### Auto-generated dialog icon
 
