@@ -284,7 +284,7 @@ The daemon entry point. In normal operation it is launched and kept alive by the
 sudo launchctl kickstart system/com.gilburns.patcher.scheduler
 ```
 
-The scheduler also exposes a named Mach XPC service (`com.gilburns.patcher.xpc`) so PatcherMenu and Available Software can trigger on-demand phase runs without waiting for the next scheduled wake.
+The scheduler also exposes a named Mach XPC service (`com.gilburns.patcher.xpc`) so PatcherMenu and Available Software can trigger on-demand phase runs without waiting for the next scheduled wake. Only PatcherMenu, Available Software, and PatcherNotifier can connect: each client must have its expected bundle identifier and be signed by the same Apple Developer team as `patcherscheduler`. Other processes are refused and logged (`⛔️ XPC: rejected connection`).
 
 ---
 

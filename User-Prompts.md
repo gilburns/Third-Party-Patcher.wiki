@@ -103,6 +103,14 @@ When `AggressivePatchDayDeferral` is `true` (the default), the available deferra
 
 When apply is triggered directly from PatcherMenu, patcher receives the `--user-initiated` flag and **skips the deferral prompt entirely**, proceeding straight to the progress dialog. The intent is that if the user is explicitly asking to install updates now, offering to defer is unnecessary.
 
+### Locked screen behavior
+
+If the screen is locked when a scheduled apply starts, the deferral prompt is **skipped** and the run proceeds. Nobody is there to answer the prompt, and its timer would otherwise auto-defer the whole run. Apps that aren't running are installed. Running apps are skipped rather than prompted (see [Locked screen](#prompt-default--interactive-dialog)), and each skip counts as a blocking-process deferral. No deferral outcome is recorded for the skipped prompt itself, since no choice was made.
+
+The progress dialog still opens. With `UnattendedExit` enabled (the default) it closes on its own; otherwise it stays on screen with the results for the user to see after unlocking.
+
+Once the hard deadline is reached, the normal deadline behavior applies regardless of the lock.
+
 ---
 
 ## Dialog 2 — Apply Progress Dialog
@@ -180,7 +188,31 @@ Setting `ApplyDialogSize` to `"compact"` replaces the full listitem window above
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `ApplyDialogSize` | `"large"` | `"large"` (full listitem window, default) or `"compact"` (smaller mini window) |
+| `ApplyDialogSize` | `"large"` | `"large"` (full listitem window, default), `"compact"` (smaller mini window), or `"notifications"` (see below) |
+
+### Notification Style (`ApplyDialogSize: "notifications"`)
+
+Setting `ApplyDialogSize` to `"notifications"` replaces all apply-phase swiftDialog windows with macOS notifications posted by **PatcherNotifier**, similar to Jamf App Installers:
+
+- **No deferral prompt.** Dialog 1 is not shown. Apps that aren't running are installed straight away.
+- **Results.** When the pass finishes, an **"AppName Updated"** notification is posted for each installed app (three or more are combined into one **"N Apps Updated"** notification). A failed install posts **"AppName Couldn't Be Updated"**.
+- **Running apps** follow `BlockingProcessAction`:
+  - `prompt` — an **"AppName Update Ready"** notification with a **Quit & Update** button. patcher waits up to `BlockingProcessCountdownSeconds` for a response:
+    - **Quit & Update** — the app is quit, updated, and relaunched.
+    - **Quitting the app yourself** — the update starts immediately (no relaunch).
+    - **Close**, or clicking the notification itself — the update is skipped and counted as a blocking-process deferral.
+    - **No response** — the app is force-quit and updated, the same as the swiftDialog prompt's timer.
+    - **Screen locked** — the prompt isn't posted (or is withdrawn if the screen locks while waiting) and the update is skipped, until the hard deadline. See [Locked screen](#prompt-default--interactive-dialog).
+
+    While the update runs, the notification changes to **"Updating AppName"**, then to **"AppName Updated"**.
+  - `notify` — an **"Update Pending: AppName"** notification; the update is skipped for this cycle.
+  - `ignore`, `kill`, `defer` — same as the swiftDialog styles; no prompt.
+- **Branding.** If you've changed `AppTitle` from its default, every notification shows it as a subtitle line under the title.
+- Deadlines, Focus deferrals, and deferral counting work as usual — skipped prompts count as blocking-process deferrals.
+
+**Requirements.** PatcherNotifier must be installed and its LaunchAgent loaded for the console user (the scheduler installs it automatically when this style is selected). If it isn't, the apply phase falls back to the `"large"` swiftDialog window, so a prompt the user can't see never force-quits an app. `SwiftDialogEnabled` does not affect this style. Deploy the Notifications payload in `MDM Examples/PatcherNotifier Notifications.mobileconfig` with **persistent** alerts so prompts stay on screen until answered.
+
+User-initiated scan/check/stage progress windows from PatcherMenu still use swiftDialog.
 
 ---
 
@@ -234,6 +266,9 @@ A separate swiftDialog window appears, pausing the progress dialog while waiting
 | User clicks "Skip Update" | Label skipped; counted as a deferral |
 | Timer expires (exit 4) | Blocking process is force-quit; installation proceeds |
 | User clicks "Quit [App]" | Blocking process is force-quit; installation proceeds; app is relaunched after install |
+| Screen is locked | No prompt is shown (or an open prompt is closed); label skipped; counted as a blocking-process deferral |
+
+**Locked screen.** When the screen is locked, nobody is there to answer the prompt, and letting its timer run out would force-quit an app that may hold unsaved work. So a running app is skipped instead of prompted, and the same applies if the screen locks while a prompt is waiting. Everything that isn't blocked by a running app still installs, so a locked Mac is a good time to patch. The skip is counted as a blocking-process deferral, so deadlines still apply. Once the hard deadline (`DeadlineDaysHard`) is reached, a locked screen no longer prevents the prompt and force-quit. This applies to both the swiftDialog prompt and the [notification style](#notification-style-applydialogsize-notifications) prompt.
 
 | Key | Default | Description |
 |-----|---------|-------------|
@@ -245,6 +280,14 @@ A separate swiftDialog window appears, pausing the progress dialog while waiting
 ## Silent Apply (applyQuiet)
 
 `applyQuiet` is a separate subcommand used by the scheduler when `QuietApplyEnabled` is `true`. It runs with no dialogs of any kind. Labels whose blocking process is currently running are silently skipped — they are not counted as deferrals and will appear in the next interactive `apply` pass. This lets patcher opportunistically install updates in the background between scheduled interactive apply cycles.
+
+### Silent Apply Notifications
+
+When `QuietApplyNotifications` is also `true`, each app installed by `applyQuiet` posts a macOS notification — for example, **"Zoom Updated — Zoom was updated to version 6.2.1 in the background."** — using the updated app's icon. If you've changed `AppTitle` from its default, it appears as a subtitle line under the notification title, so users can see the notification comes from your IT team. When three or more apps are installed in one pass, a single summary notification is posted instead (**"3 Apps Updated"**).
+
+Notifications are delivered by **PatcherNotifier.app** (`/usr/local/bin/tpp/PatcherNotifier.app`, bundle ID `com.gilburns.PatcherNotifier`). The scheduler installs its LaunchAgent (`com.gilburns.patcher.notifier`) when the preference is enabled and removes it when disabled. The agent is not resident: launchd starts it when a notification is queued, or at login to deliver anything queued while the user was logged out. Undelivered notifications expire after 24 hours.
+
+Deploy the Notifications payload in `MDM Examples/PatcherNotifier Notifications.mobileconfig` to pre-approve notifications and prevent users from turning them off. Without it, the user is asked to allow notifications the first time PatcherNotifier runs.
 
 ---
 
@@ -269,17 +312,29 @@ All dialogs share a consistent appearance controlled by these preferences:
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `AppTitle` | `"Third Party Patcher"` | Title shown in all dialog windows |
+| `AppTitle` | `"Third Party Patcher"` | Title shown in all dialog windows. When changed from the default, also shown as the subtitle of PatcherNotifier notifications |
 | `DialogIcon` | (empty) | Path to a custom `.png` or `.icns`, or an `SF=<symbolName>` string. When empty, patcher generates a hardware-accurate computer icon with a red arrow badge and caches it at `Config/dialog_icon.png`. |
 | `UseOverlayIcon` | `true` | Show a small MDM or management agent badge on the dialog icon |
 | `OverlayIcon` | (empty) | Path to the overlay image. When empty, auto-detected from known MDM agent paths (Jamf, Intune, Company Portal, Kandji, Workspace ONE, Addigy, FileWave, App Store) |
 | `DialogOnTop` | `true` | Keep dialog windows above all other windows |
-| `DialogScreenPosition` | `"center"` | Position of the deferral and progress dialogs. Options: `center`, `top`, `bottom`, `topleft`, `topright`, `bottomleft`, `bottomright` |
+| `DialogScreenPosition` | `"center"` | Position of the deferral prompt and the full-size apply progress dialog. Options: `topleft`, `left`, `bottomleft`, `top`, `center`, `bottom`, `topright`, `right`, `bottomright` |
 | `DialogScreenProgressPosition` | `"bottomright"` | Position of the mini scan/check/stage progress windows, and of the apply progress dialog when `ApplyDialogSize` is `"compact"` |
 | `DialogBlurscreen` | `false` | Blur all screen content behind the apply dialog |
 | `DialogHideotherapps` | `false` | Hide all other running apps when the apply dialog launches |
 | `DialogMoveable` | `true` | Allow the user to drag the swiftDialog windows (apply, progress, and prompt dialogs) around the screen |
 | `DialogShowWindowButtons` | `false` | Show the window close/minimize/maximize buttons on the apply dialog |
+
+### Advanced: coordinate positioning
+
+Both `DialogScreenPosition` and `DialogScreenProgressPosition` are passed straight through to swiftDialog's [`--position`](https://swiftdialog.app/advanced/window-size/) option, so in addition to the nine named positions they also accept `x,y` screen coordinates:
+
+```bash
+sudo defaults write /Library/Preferences/com.gilburns.patcher DialogScreenPosition -string "200,150"
+```
+
+Coordinates are fixed points on the screen and don't adapt to display size, so a value that looks right on a large external monitor can land off-center, or partly off-screen, on a smaller laptop display. Prefer the named positions for mixed fleets, and reserve coordinates for environments with identical hardware and displays, such as kiosks or labs.
+
+Coordinates can't be chosen in profile editors that use the Third Party Patcher profile manifest, which offers only the nine named positions. To use coordinates, add the key to your configuration profile manually.
 
 ### Auto-generated dialog icon
 

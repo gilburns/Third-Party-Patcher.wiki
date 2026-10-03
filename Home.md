@@ -20,6 +20,7 @@
 | [Patching Walkthrough: Deadline-Based](Patching-Walkthrough-Deadline) | Day-by-day example timeline for deadline-based mode |
 | [Patching Walkthrough: Monthly Cadence](Patching-Walkthrough-Monthly) | Day-by-day example timeline for monthly cadence mode |
 | [User Prompts](User-Prompts) | swiftDialog integration and prompt behavior |
+| [Branding and Customization](Branding-and-Customization) | Making the prompts, menu bar app, and catalog look like your organization |
 | [PatcherMenu](PatcherMenu) | Menu bar app: icon states, sections, and configuration |
 | [Available Software](Available-Software) | Self-service catalog and managed software viewer |
 | [Reporting](Reporting) | `patcherreport` subcommands and output |

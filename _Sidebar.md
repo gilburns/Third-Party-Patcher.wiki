@@ -17,6 +17,7 @@
 - [Patching Walkthrough: Deadline-Based](Patching-Walkthrough-Deadline)
 - [Patching Walkthrough: Monthly Cadence](Patching-Walkthrough-Monthly)
 - [User Prompts](User-Prompts)
+- [Branding and Customization](Branding-and-Customization)
 
 **User-Facing Tools**
 - [PatcherMenu](PatcherMenu)
