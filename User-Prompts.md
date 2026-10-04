@@ -91,6 +91,8 @@ The "Defer for" dropdown is populated from `DeferralTimerMenu`. Each value is a 
 | `DeferralCountdownSeconds` | `300` | Seconds before the countdown timer fires the automatic action |
 | `DeferralAutomaticAction` | `"defer"` | Action when the countdown expires: `"defer"` auto-defers for `DeferralTimerDefault` minutes; `"continue"` proceeds |
 
+If the user dismisses the prompt with the quit shortcut (Cmd+Shift+X; Cmd+Q is disabled), it counts as a user deferral for `DeferralTimerDefault` minutes. If the prompt fails or is closed by something other than the user, patching proceeds, the same as when swiftDialog isn't installed. Running apps are still protected by the [blocking process prompt](#dialog-3--blocking-process-prompt).
+
 ### Hard deadline behavior
 
 When `DeadlineDaysHard` days have elapsed since updates were first staged, the **Defer** button and dropdown are removed. The message states that installation is required. The user can only click Continue (or wait for the countdown), and the update proceeds regardless.
@@ -194,6 +196,8 @@ Setting `ApplyDialogSize` to `"compact"` replaces the full listitem window above
 
 Setting `ApplyDialogSize` to `"notifications"` replaces all apply-phase swiftDialog windows with macOS notifications posted by **PatcherNotifier**, similar to Jamf App Installers:
 
+![Apply progress dialog — compact](screenshots/prompts-apply-notification.png)
+
 - **No deferral prompt.** Dialog 1 is not shown. Apps that aren't running are installed straight away.
 - **Results.** When the pass finishes, an **"AppName Updated"** notification is posted for each installed app (three or more are combined into one **"N Apps Updated"** notification). A failed install posts **"AppName Couldn't Be Updated"**.
 - **Running apps** follow `BlockingProcessAction`:
@@ -207,7 +211,7 @@ Setting `ApplyDialogSize` to `"notifications"` replaces all apply-phase swiftDia
     While the update runs, the notification changes to **"Updating AppName"**, then to **"AppName Updated"**.
   - `notify` — an **"Update Pending: AppName"** notification; the update is skipped for this cycle.
   - `ignore`, `kill`, `defer` — same as the swiftDialog styles; no prompt.
-- **Branding.** If you've changed `AppTitle` from its default, every notification shows it as a subtitle line under the title.
+- **Branding.** If you've changed `AppTitle` from its default, every notification leads with it as the title line (e.g. **"Acme Mac Updates:"**), with the notification's own title moved to the subtitle.
 - Deadlines, Focus deferrals, and deferral counting work as usual — skipped prompts count as blocking-process deferrals.
 
 **Requirements.** PatcherNotifier must be installed and its LaunchAgent loaded for the console user (the scheduler installs it automatically when this style is selected). If it isn't, the apply phase falls back to the `"large"` swiftDialog window, so a prompt the user can't see never force-quits an app. `SwiftDialogEnabled` does not affect this style. Deploy the Notifications payload in `MDM Examples/PatcherNotifier Notifications.mobileconfig` with **persistent** alerts so prompts stay on screen until answered.
@@ -267,6 +271,9 @@ A separate swiftDialog window appears, pausing the progress dialog while waiting
 | Timer expires (exit 4) | Blocking process is force-quit; installation proceeds |
 | User clicks "Quit [App]" | Blocking process is force-quit; installation proceeds; app is relaunched after install |
 | Screen is locked | No prompt is shown (or an open prompt is closed); label skipped; counted as a blocking-process deferral |
+| Prompt closes any other way (quit shortcut, error, closed by another process) | Label skipped; counted as a deferral. The app is never force-quit unless the user chose Quit or the timer expired |
+
+Cmd+Q does not close Third Party Patcher's swiftDialog windows; the quit shortcut is remapped to Cmd+Shift+X so users don't dismiss prompts by habit.
 
 **Locked screen.** When the screen is locked, nobody is there to answer the prompt, and letting its timer run out would force-quit an app that may hold unsaved work. So a running app is skipped instead of prompted, and the same applies if the screen locks while a prompt is waiting. Everything that isn't blocked by a running app still installs, so a locked Mac is a good time to patch. The skip is counted as a blocking-process deferral, so deadlines still apply. Once the hard deadline (`DeadlineDaysHard`) is reached, a locked screen no longer prevents the prompt and force-quit. This applies to both the swiftDialog prompt and the [notification style](#notification-style-applydialogsize-notifications) prompt.
 
@@ -283,7 +290,7 @@ A separate swiftDialog window appears, pausing the progress dialog while waiting
 
 ### Silent Apply Notifications
 
-When `QuietApplyNotifications` is also `true`, each app installed by `applyQuiet` posts a macOS notification — for example, **"Zoom Updated — Zoom was updated to version 6.2.1 in the background."** — using the updated app's icon. If you've changed `AppTitle` from its default, it appears as a subtitle line under the notification title, so users can see the notification comes from your IT team. When three or more apps are installed in one pass, a single summary notification is posted instead (**"3 Apps Updated"**).
+When `QuietApplyNotifications` is also `true`, each app installed by `applyQuiet` posts a macOS notification — for example, **"Zoom Updated — Zoom was updated to version 6.2.1 in the background."** — using the updated app's icon. If you've changed `AppTitle` from its default, it becomes the notification's title line (e.g. **"Acme Mac Updates:"**) and the update message moves to the subtitle line below it, so users can see the notification comes from your IT team. When three or more apps are installed in one pass, a single summary notification is posted instead (**"3 Apps Updated"**).
 
 Notifications are delivered by **PatcherNotifier.app** (`/usr/local/bin/tpp/PatcherNotifier.app`, bundle ID `com.gilburns.PatcherNotifier`). The scheduler installs its LaunchAgent (`com.gilburns.patcher.notifier`) when the preference is enabled and removes it when disabled. The agent is not resident: launchd starts it when a notification is queued, or at login to deliver anything queued while the user was logged out. Undelivered notifications expire after 24 hours.
 
@@ -312,7 +319,7 @@ All dialogs share a consistent appearance controlled by these preferences:
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `AppTitle` | `"Third Party Patcher"` | Title shown in all dialog windows. When changed from the default, also shown as the subtitle of PatcherNotifier notifications |
+| `AppTitle` | `"Third Party Patcher"` | Title shown in all dialog windows. When changed from the default, also leads PatcherNotifier notifications as their title line |
 | `DialogIcon` | (empty) | Path to a custom `.png` or `.icns`, or an `SF=<symbolName>` string. When empty, patcher generates a hardware-accurate computer icon with a red arrow badge and caches it at `Config/dialog_icon.png`. |
 | `UseOverlayIcon` | `true` | Show a small MDM or management agent badge on the dialog icon |
 | `OverlayIcon` | (empty) | Path to the overlay image. When empty, auto-detected from known MDM agent paths (Jamf, Intune, Company Portal, Kandji, Workspace ONE, Addigy, FileWave, App Store) |
@@ -322,7 +329,7 @@ All dialogs share a consistent appearance controlled by these preferences:
 | `DialogBlurscreen` | `false` | Blur all screen content behind the apply dialog |
 | `DialogHideotherapps` | `false` | Hide all other running apps when the apply dialog launches |
 | `DialogMoveable` | `true` | Allow the user to drag the swiftDialog windows (apply, progress, and prompt dialogs) around the screen |
-| `DialogShowWindowButtons` | `false` | Show the window close/minimize/maximize buttons on the apply dialog |
+| `DialogShowWindowButtons` | `""` | Comma-separated title-bar buttons for the full-size apply dialog: any of `close`, `min`, `max` (e.g. `"close,min"`). Empty = none |
 
 ### Advanced: coordinate positioning
 

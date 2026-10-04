@@ -17,7 +17,7 @@ Third Party Patcher shows up in four places. Each can be branded independently, 
 | **Patching prompts** (swiftDialog) | When updates are ready, while they install, and when an open app is in the way | Title, banner color, title color, main icon, badge icon, support contact |
 | **[PatcherMenu](PatcherMenu)** | Always, in the menu bar | Menu bar icon, support contact, which sections and actions appear |
 | **[Available Software](Available-Software)** | When users open the self-service catalog | Company name, title, header icon, Dock/Finder app icon, per-app icons, featured apps |
-| **Notifications** (PatcherNotifier) | Background installs, or when you choose the notification-only style | Your title as the subtitle line; each notification shows the updated app's own name and icon |
+| **Notifications** (PatcherNotifier) | Background installs, or when you choose the notification-only style | Your title leads each notification ("Acme Mac Updates:"), followed by the updated app's name and icon |
 
 ![Deferral prompt](screenshots/prompts-deferral.png)
 
@@ -29,7 +29,7 @@ Out of the box, Third Party Patcher calls itself "Third Party Patcher." Most org
 
 | Key | Shows up as |
 |---|---|
-| `AppTitle` | Title of every patching prompt and progress window, the subtitle in Available Software, and the subtitle line of notifications |
+| `AppTitle` | Title of every patching prompt and progress window, the subtitle in Available Software, and the first line of every notification |
 | `CompanyName` | Bold heading at the top of the Available Software sidebar |
 
 ![Available Software sidebar header](screenshots/available-software-sidebar-header.png)
