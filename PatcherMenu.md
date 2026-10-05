@@ -11,6 +11,8 @@ PatcherMenu is enabled by setting the `ShowMenuBarApp` preference to `true`. On 
 - When `ShowMenuBarApp` is `true`: the plist is written and bootstrapped for the current console user's UID via `launchctl bootstrap`.
 - When `ShowMenuBarApp` is `false`: the plist is removed and the agent is unloaded via `launchctl bootout`.
 
+The daemon manages this LaunchAgent on every cycle, including during the one-time [initial deployment delay](Scheduling#startup-delay-random-jitter). That way PatcherMenu is running, and showing its countdown, before any scanning starts.
+
 The app itself is installed to `/usr/local/bin/tpp/PatcherMenu.app` as part of the standard Third Party Patcher package. The LaunchAgent is created and managed at runtime — it is not included in the package.
 
 ---
@@ -66,7 +68,7 @@ The **Run Now** button opens a dropdown menu with actions that can be triggered 
 | --------------------- | ------------------------------------------ | ---------------------------------------------------------------------- |
 | Apply pending updates | Always shown                               | Runs the `apply` phase immediately. Disabled if no updates are staged. |
 | Download new Updates  | `ShowMenuDownloadAction` (default: `true`) | Runs the `stage` phase. Disabled if no updates have been detected.     |
-| Check for Updates     | `ShowMenuCheckAction` (default: `true`)    | Runs the `check` phase. Always enabled.                                |
+| Check for Updates     | `ShowMenuCheckAction` (default: `true`)    | Runs the `check` phase. Disabled until a full scan has discovered at least one app. |
 | Full Discovery Scan   | `ShowMenuScanAction` (default: `true`)     | Runs the `scan` phase. Produces a progress window. Always enabled.     |
 
 Triggered phases run via the scheduler's XPC service. The popover refreshes its state 3 seconds after a phase is triggered.
@@ -82,6 +84,8 @@ An **Available Software** button appears alongside the Run Now button when the `
 Lists all apps that have a staged (downloaded and verified) installer waiting to be applied. Each row shows the app name and the version that will be installed, with an orange dot indicator.
 
 When nothing is staged, a green **"All apps up to date"** message is shown. In monthly patching mode, the upcoming patch day is also displayed while the list is empty.
+
+While the one-time initial deployment delay (`InitialScanDelayEnabled`) is still running, the green message is replaced by an hourglass and **"Update checks start in about N hr"**, followed by the approximate time the delay ends. The countdown is rounded to the hour, then to 5 minutes, because work begins on the first scheduler wake after the delay ends. It shows "soon" until the first scheduled scan has run. Running **Run Now → Full Discovery Scan** ends the delay early, and the countdown disappears once that scan finishes.
 
 ![Pending Updates — empty state](screenshots/patchermenu-pending-updates-empty.png)
 
@@ -173,7 +177,7 @@ The following preferences control PatcherMenu appearance and behavior. See [Pref
 
 | Key                      | Default               | Purpose                                         |
 | ------------------------ | --------------------- | ----------------------------------------------- |
-| `ShowMenuBarApp`         | `false`               | Enable/disable PatcherMenu entirely             |
+| `ShowMenuBarApp`         | `true`                | Enable/disable PatcherMenu entirely             |
 | `MenuBarIcon`            | (empty)               | Custom icon — path to PNG or SF Symbol name     |
 | `AppTitle`               | `Third Party Patcher` | Title shown in the popover header               |
 | `ShowHelpButton`         | `true`                | Show the **?** support info button              |

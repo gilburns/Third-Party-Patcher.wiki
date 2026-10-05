@@ -284,7 +284,7 @@ The **play.circle** icon opens a drop-down menu for triggering patcher phases on
 |-----------|----------------|--------------|
 | Apply pending updates | `apply` | No staged updates are waiting |
 | Download new Updates | `stage` | No detected-but-unstaged updates exist |
-| Check for Updates | `check` | Never disabled |
+| Check for Updates | `check` | No apps have been discovered yet — run a Full Discovery Scan first |
 | Full Discovery Scan | `scan` | Never disabled |
 
 **Apply pending updates** always appears. The three additional items are individually controlled by preference keys:
