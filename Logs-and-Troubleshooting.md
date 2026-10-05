@@ -48,10 +48,12 @@ cat /Library/Logs/Patcher/scheduler_stderr.log
 
 ### Labels are never downloaded / "No labels version found"
 
-**Symptom:** `patcherscheduler.log` shows "no labels version" or all phases are skipped.
+**Symptom:** `patcherscheduler.log` shows "no labels version" or all phases are skipped, or a scan logs "No label files found" followed by "Scan: no labels available — not recording scan; will retry next cycle."
+
+When the label download fails, the log line includes the HTTP status and GitHub's error message (for example `HTTP 404 — Not Found` for a wrong branch name). A scan that had no labels isn't recorded as a completed scan, so the scheduler retries on its next 10-minute wake.
 
 **Causes and fixes:**
-1. No network access to GitHub — check firewall rules for `api.github.com` and `raw.githubusercontent.com`.
+1. No network access to GitHub — check firewall rules. Labels are downloaded from `raw.githubusercontent.com`, `github.com` and `codeload.github.com`. The metadata sync check also uses `api.github.com`.
 2. `InstallomatorLabelsDisable: true` and no Managed Labels present — add managed labels or disable the key.
 3. The labels folder exists but is empty — delete `/Library/Application Support/Patcher/Installomator/` and let the scheduler re-download.
 
