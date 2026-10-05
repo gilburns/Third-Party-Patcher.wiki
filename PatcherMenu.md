@@ -139,7 +139,7 @@ While a phase is actively running, the date is replaced by a **"Running"** label
 
 ### Footer
 
-The footer contains a **Refresh** button that immediately re-reads all data files and updates the display. An optional **Quit** button is shown when `ShowQuitButton` is `true` and `ShowMenuBarApp` is `true` — this lets users dismiss PatcherMenu without needing to kill the process from Activity Monitor.
+The footer contains a **Refresh** button that immediately re-reads all data files and updates the display. A **Quit** button is shown only when PatcherMenu was launched manually (Finder, `open`, etc.). It is hidden when PatcherMenu is running under its LaunchAgent, since `KeepAlive` would relaunch it immediately.
 
 ---
 
@@ -183,7 +183,6 @@ The following preferences control PatcherMenu appearance and behavior. See [Pref
 | `ShowHelpButton`         | `true`                | Show the **?** support info button              |
 | `ShowActivitySection`    | `true`                | Show the Last Activity section                  |
 | `MenuDeferralCountDisplay` | `combined`          | How the deferral count is shown: `combined`, `split`, or `userOnly` |
-| `ShowQuitButton`         | `false`               | Show the Quit button in the footer              |
 | `ShowMenuDownloadAction` | `true`                | Include Download in the Run Now menu            |
 | `ShowMenuCheckAction`    | `true`                | Include Check for Updates in the Run Now menu   |
 | `ShowMenuScanAction`     | `true`                | Include Full Discovery Scan in the Run Now menu |
