@@ -140,6 +140,32 @@ sudo /usr/local/bin/tpp/patcher apply
 
 ---
 
+## PatcherMenu Diagnostic Shortcuts
+
+Items in the PatcherMenu **Pending Updates** and **Pending Downloads** sections have hidden modifier-click shortcuts for admin diagnostics. A plain click does nothing, and there is no hover hint, so end users are unlikely to discover them.
+
+| Click | Action |
+|---|---|
+| ⌘⌥-click (Command-Option) | Reveals the installed app in Finder |
+| ⌘⌥⇧-click (Command-Option-Shift) | Opens the item's cache folder, `Cache/<label>/`, in Finder |
+
+The modifier keys must match exactly — any other combination is ignored. The popover closes after a successful reveal so Finder comes to the front.
+
+**Reveal installed app (⌘⌥-click)** selects only the copies the apply phase will actually patch, using the same rules apply uses:
+- With `IgnoreAppsInHomeFolder` enabled, copies under `/Users/` are not revealed, since apply skips them.
+- With `ConvertAppsInHomeFolder` enabled, the `/Users/` copy is revealed, since that is the copy apply replaces.
+- If the app is installed in more than one patched location (for example `/Applications` and an external volume), all of them are selected.
+- Recorded paths that no longer exist on disk are skipped. If none remain, nothing happens.
+
+**Open cache folder (⌘⌥⇧-click)** shows everything Patcher holds for that label:
+- The staged installer (pkg, dmg, zip, …) — present for **Pending Updates** items
+- `metadata.json` — download bookkeeping (`appNewVersion`, `downloadURL`, `stagedTimestamp`, throttle keys)
+- `history.json` — the label's event history
+
+**Pending Downloads** items have not been staged yet, so their folder holds only the bookkeeping files. If the label has no cache folder yet, nothing happens.
+
+---
+
 ## Data Directory Reference
 
 ```

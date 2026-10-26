@@ -340,6 +340,7 @@ See [Reporting](Reporting) for full details on each subcommand's output format.
 |------------|-------------|
 | `summary` | Overall patching statistics — apps managed, updates applied, pending count, broken labels. |
 | `pending` | Labels staged and ready to install but not yet applied. |
+| `delayed` | Updates held back by the update delay (`UpdateDelayDays`), with the date each becomes eligible. |
 | `recent [--days N]` | Labels with activity in the last N days (default: 30). |
 | `broken` | Labels that have reached the scan-broken or stage-broken threshold. |
 | `never-updated` | Apps discovered but never successfully patched. |

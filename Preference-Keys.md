@@ -131,6 +131,25 @@ Deadline counters determine when deferral options are restricted or removed enti
 
 ---
 
+## Update Delay
+
+Holds back a newly released version until it has been the newest available version for a set number of days, so a broken release that the vendor pulls quickly never reaches devices. While an update is delayed it is not staged, not counted as pending and not shown to the user. If a newer version is released during the wait, the wait restarts for that version. The [Deadlines](#deadlines) clock starts when the update is released from the delay, so users keep their full deferral window.
+
+| Key                    | Type    | Default | Description |
+| ---------------------- | ------- | ------- | ----------- |
+| `UpdateDelayDays`      | Integer | `0`     | Days a new version must remain the newest available version before it is staged and applied. `0` disables the delay. |
+| `UpdateDelayOverrides` | String  | `""`    | Space-separated `label:days` pairs that replace `UpdateDelayDays` for matching labels. Supports `*` and `?` wildcards. An exact label match wins over a wildcard; otherwise the first matching entry wins. Use `0` to exempt a label. Overrides also apply when `UpdateDelayDays` is `0`. Example: `"googlechrome:0 firefox:0 zoom*:7"`. |
+| `UpdateDelayMaxDays`   | Integer | `0`     | Maximum days an update can be held, counted from when the installed version first became out of date. Once reached, the newest version is staged and applied even if it was only just released, so apps that release more often than the delay (for example daily) still get patched. `0` means no maximum. |
+
+Notes:
+
+- **The clock is per device.** It starts when this device's check first sees the version, so on a newly enrolled device every out-of-date app waits the full delay. Set `UpdateDelayMaxDays` to bound that.
+- **Released on a check.** A delayed update is re-evaluated each time the check phase runs, so it is released on the first check after its eligible date. A two-hour grace period means a 1-day delay with daily checks releases on the next day's check.
+- **Exempt cases.** Labels with no `appNewVersion` (version known only after download), first-time installs, and self-service installs from [Available Software](Available-Software) are never delayed.
+- **Reporting.** `patcherreport delayed` lists delayed updates and when each becomes eligible. See [Reporting](Reporting#delayed).
+
+---
+
 ## Branding Color Palette
 
 These values set the accent colors used in swiftDialog prompts. Each accepts a standard Apple color name (`black`, `blue`, `gray`, `green`, `orange`, `pink`, `purple`, `red`, `white`, `yellow`) or a hex value (e.g. `#00A4C7`).

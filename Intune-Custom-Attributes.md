@@ -23,6 +23,7 @@ subcommand) and uses only tools present on a stock macOS install.
 | `tpp-last-apply.sh` | TPP - Last Apply | Date | Last apply / install pass (UTC) |
 | `tpp-apps-requiring-update.sh` | TPP - Apps Requiring Update | Integer | Managed apps found out of date |
 | `tpp-pending-updates.sh` | TPP - Pending Updates | Integer | Updates staged and awaiting apply |
+| `tpp-delayed-updates.sh` | TPP - Delayed Updates | Integer | Updates held back by the update delay |
 | `tpp-oldest-pending-days.sh` | TPP - Oldest Pending Update (Days) | Integer | Age of the oldest staged update |
 | `tpp-days-until-hard-deadline.sh` | TPP - Days Until Hard Deadline | Integer | Days before deferrals are cut off |
 | `tpp-broken-labels.sh` | TPP - Broken Labels | Integer | Scan-broken + stage-broken labels |
@@ -30,6 +31,7 @@ subcommand) and uses only tools present on a stock macOS install.
 | `tpp-deadlines-forced.sh` | TPP - Deadlines Forced (Lifetime) | Integer | Times a hard deadline forced an install |
 | `tpp-patching-mode.sh` | TPP - Patching Mode | String | `monthly` or `deadline` |
 | `tpp-pending-update-labels.sh` | TPP - Pending Update Labels | String | Comma-separated staged label list |
+| `tpp-delayed-update-labels.sh` | TPP - Delayed Update Labels | String | Comma-separated delayed label list |
 | `tpp-patch-compliance-status.sh` | TPP - Patch Compliance Status | String | Rollup verdict |
 
 ### Compliance status values

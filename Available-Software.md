@@ -176,6 +176,8 @@ Each tile shows the app icon, name, and update status:
 | `userSpace` | **Out of Scope** (gray) | App is installed in a user's home folder; `IgnoreAppsInHomeFolder` is on |
 | `unknown` | **Status Unknown** (gray) | No update check has run yet for this app |
 
+Updates held back by the [update delay](Preference-Keys#update-delay) show as **Up to Date** until the delay ends.
+
 An **Open** button appears on the tile when the app's install path is known.
 
 A search bar filters by name, label key, publisher, description, keywords, and category.

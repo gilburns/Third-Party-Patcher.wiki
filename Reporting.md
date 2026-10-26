@@ -34,6 +34,23 @@ Lists apps with staged updates waiting to be applied.
 ![Terminal output - pending](screenshots/terminal-patcherreporter-pending.png)
 ---
 
+### `delayed`
+
+Lists updates that have been found but are held back by the update delay
+(`UpdateDelayDays` / `UpdateDelayOverrides`), with the date each becomes eligible
+to stage and apply. See [Preference Keys](Preference-Keys#update-delay).
+
+```bash
+/usr/local/bin/tpp/patcherreport delayed
+```
+
+`delayed --json` returns a `delayed` array (`label`, `installedVersion`,
+`availableVersion`, `versionFirstSeen`, `eligibleDate`, `daysRemaining`) and a
+`labelsDelayed` count. `summary` also reports a `delayed` count, and
+`label <name>` shows the hold for a delayed label.
+
+---
+
 ### `recent`
 
 Lists apps successfully patched within the last N days (default: 7).
@@ -164,13 +181,14 @@ parser that isn't on a stock macOS install.
 ```bash
 patcherreport get updateRequired
 patcherreport get labelsPending
+patcherreport get labelsDelayed --from delayed
 patcherreport get deadline.daysUntilHardDeadline
 patcherreport get lastApply.lastRun
 patcherreport get totals.deferrals --from deferrals --days 30
 ```
 
 The `<key>` is a dotted path into the JSON object. `--from` selects the source
-report — `summary` (default), `pending`, `deferrals`, `broken`, or `deadline`
+report — `summary` (default), `pending`, `delayed`, `deferrals`, `broken`, or `deadline`
 (the deadline block on its own). `--days N` sets the history window when
 `--from deferrals`.
 
