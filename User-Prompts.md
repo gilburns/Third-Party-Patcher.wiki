@@ -82,12 +82,12 @@ Before any installations begin, the user is shown a prompt telling them that upd
 
 ### Deferral time options
 
-The "Defer for" dropdown is populated from `DeferralTimerMenu`. Each value is a number of minutes, formatted for display (e.g. `5` → "5 minutes", `60` → "1 hour", `1440` → "1 day"). The selected value from `DeferralTimerDefault` is pre-selected.
+The "Defer for" dropdown is populated from `DeferralTimerMenu`. Each value is a number of minutes, formatted for display (e.g. `30` → "30 minutes", `60` → "1 hour", `1440` → "1 day"). The selected value from `DeferralTimerDefault` is pre-selected.
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `DeferralTimerMenu` | `"5,30,60,120,240,480,1440"` | Comma-separated list of deferral durations (in minutes) shown in the dropdown |
-| `DeferralTimerDefault` | `240` | Pre-selected duration in the dropdown, and the duration used when no menu is shown |
+| `DeferralTimerMenu` | `"30,60,120,240,480,1440"` | Comma-separated list of deferral durations (in minutes) shown in the dropdown. Values below 30 are ignored; if none remain, the default list is used |
+| `DeferralTimerDefault` | `120` | Pre-selected duration in the dropdown, and the duration used when no menu is shown. Values below 30 are raised to 30; if the value isn't in the menu, the closest shorter option is pre-selected |
 | `DeferralCountdownSeconds` | `300` | Seconds before the countdown timer fires the automatic action |
 | `DeferralAutomaticAction` | `"defer"` | Action when the countdown expires: `"defer"` auto-defers for `DeferralTimerDefault` minutes; `"continue"` proceeds |
 

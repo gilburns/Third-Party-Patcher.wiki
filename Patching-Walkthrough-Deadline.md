@@ -16,7 +16,7 @@ See also: [Patching Walkthrough: Monthly Cadence Mode](Patching-Walkthrough-Mont
 | `DeferralCountdownSeconds` | 300 (5 min) | Timer on the deferral prompt before auto-action |
 | `DeferralAutomaticAction` | `defer` | What happens when the timer expires unattended |
 | `DeferralTimerDefault` | 1440 min (24 hrs) | Default deferral duration when timer expires |
-| `DeferralTimerMenu` | 5, 30, 60, 120, 480, 1440 | Minutes available in the Defer dropdown |
+| `DeferralTimerMenu` | 30, 60, 120, 480, 1440 | Minutes available in the Defer dropdown |
 | `DeferralTimerFocus` | 60 min (1 hr) | Auto-defer duration when Focus/DND is active |
 | `DeadlineDaysFocus` | 4 days | Days pending before Focus/DND is ignored |
 | `DeadlineDaysHard` | 14 days | Days pending before deferral is no longer allowed |
